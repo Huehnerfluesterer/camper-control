@@ -149,4 +149,4 @@ Details mit Fehlersuche: [**Installationsanleitung**](docs/ANLEITUNG.md) oder [*
 **Camper Control 3.6.2** · 3. Dezember 2026 · [Änderungsübersicht](CHANGELOG.md)
 
 
-**Repository-Umbenennung:** Das bisherige Repository `tourne-control` muss auf GitHub manuell in `camper-control` umbenannt werden. Erst danach gelten die neuen GitHub-Pages-URLs unter `https://huehnerfluesterer.github.io/camper-control/`.
+**Repository-Umbenennung:** Das bisherige Repository `camper-control` muss auf GitHub manuell in `camper-control` umbenannt werden. Erst danach gelten die neuen GitHub-Pages-URLs unter `https://huehnerfluesterer.github.io/camper-control/`.
