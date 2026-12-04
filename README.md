@@ -1,6 +1,6 @@
 # Camper Control 3.6.2
 
-![Camper Control – Logo mit Wohnmobil, Wasser, Batterie, Ladegerät und Bluetooth](assets/branding/camper-control-logo-original.png)
+![Camper Control – Logo mit Wohnmobil, Wasser, Batterie, Ladegerät und Bluetooth](assets/branding/camper-control-logo-2026-12-04.png)
 
 **Aktuelle Veröffentlichung ohne BETA-Kennzeichnung** · ESPHome-Dashboard für das GUITION-4848S040 (ESP32-S3, 480 × 480 Pixel)
 
@@ -10,7 +10,7 @@
 
 ## Interaktive Browser-Demo ausprobieren
 
-![Interaktive Browser-Demo mit verstellbaren Messwerten](assets/vorschau_jpg/live-demo-browser.jpg)
+![Interaktive Browser-Demo mit verstellbaren Messwerten](assets/vorschau_jpg/camper-control-3.6.2-live-demo-browser.jpg)
 
 [**Camper Control 3.6.2 direkt im Browser testen**](https://huehnerfluesterer.github.io/camper-control/demo.html)
 
@@ -19,17 +19,15 @@ Die neue `demo.html` simuliert das 480 × 480-Display mit **anklickbaren Kacheln
 **Hinweis:** Diese Web-Demo nutzt **ausschließlich erfundene Beispielwerte** und baut keine Verbindung zum GUITION, Victron, Shelly oder SuperSense auf. Sie ist eine grafische und funktionale Nachbildung für Browser, kein ESPHome-Emulator. Die Firmwaredateien bleiben unabhängig davon unverändert.
 
 
-**Logo (Stand 4. Dezember 2026):** Das aktuelle Signet verbindet Wohnmobil, 4-Feld-Display und Bluetooth-Symbol. Die Firmware nutzt für die schmalen Kopfzeilen einen lesbaren Schriftzug aus demselben Logo; die vollständige Bildmarke steht auf Website, im Repository und in den Anleitungen.
+**Aktuelles Logo (4. Dezember 2026):** Das aktuelle Signet verbindet Wohnmobil, 4-Feld-Display und Bluetooth-Symbol. Die Firmware nutzt für die schmalen Kopfzeilen einen lesbaren Schriftzug aus demselben Logo; die vollständige Bildmarke steht auf Website, im Repository und in den Anleitungen.
 
 ## Das Display
 
-![Aktuelle Camper Control 3.6.2 Startseite](assets/vorschau_jpg/startseite-6-kacheln.jpg)
-
-*Softwarevorschau der aktuellen Version 3.6.2.*
+*Aktuelle Softwarevorschauen von Camper Control 3.6.2 mit dem neuen Wohnmobil-/Bluetooth-Logo.*
 
 | Aktuelle Startseite | Hauptmenü |
 |:--:|:--:|
-| ![Sechs Kacheln, Softwarevorschau](assets/vorschau_jpg/startseite-6-kacheln.jpg) | ![Vier-Punkte-Menü, Softwarevorschau](assets/vorschau_jpg/hamburger-4-punkte.jpg) |
+| ![Sechs Kacheln, Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-startseite-6-kacheln.jpg) | ![Vier-Punkte-Menü, Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-hamburger-4-punkte.jpg) |
 
 *Softwarevorschauen zeigen die aktuelle Gestaltung. Keine Fotos von exakt dieser Release-Firmware.*
 
@@ -39,7 +37,7 @@ Die Startseite zeigt **sechs gleich breite Kacheln**: Wasser, Batterie, Solar, L
 
 ### 💧 Frischwasser – SuperSense SSBT
 
-![Frischwasser 3.6.2 – Softwarevorschau](assets/vorschau_jpg/frischwasser.jpg)
+![Frischwasser 3.6.2 – Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-frischwasser.jpg)
 
 *Aktuelle Softwarevorschau ohne untere Menüleiste; 60 % sind Beispielwerte.*
 
@@ -49,7 +47,7 @@ Der Wasserverbrauch wird aus der Füllstandsentnahme über 15-Minuten-Zeitfenste
 
 ### 🔋 Batterie – Victron SmartShunt
 
-![Batterie 3.6.2 – Softwarevorschau](assets/vorschau_jpg/batterie.jpg)
+![Batterie 3.6.2 – Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-batterie.jpg)
 
 *Aktuelle Softwarevorschau.*
 
@@ -57,7 +55,7 @@ Anzeige von Ladezustand (%) sowie Spannung (V), Strom (A) und verbrauchter Kapaz
 
 ### ☀️ Solar – Victron SmartSolar MPPT
 
-![Solar 3.6.2 – Softwarevorschau](assets/vorschau_jpg/solar.jpg)
+![Solar 3.6.2 – Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-solar.jpg)
 
 *Aktuelle Softwarevorschau.*
 
@@ -65,7 +63,7 @@ Anzeige von PV-Leistung (W), Ladestrom (A), Batteriespannung (V), Tagesertrag (k
 
 ### 🔌 Ladegerät – Victron Blue Smart IP22
 
-![Ladegerät 3.6.2 – Softwarevorschau](assets/vorschau_jpg/ladegeraet.jpg)
+![Ladegerät 3.6.2 – Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-ladegeraet.jpg)
 
 *Aktuelle Softwarevorschau.*
 
@@ -79,7 +77,7 @@ Anzeige von DC-Ladeleistung (W), Batteriespannung (V), Ladestrom (A) und Ladesta
 
 ### 📊 Verbrauch
 
-![Softwarevorschau der Verbrauchsseite](assets/vorschau_jpg/verbrauch.jpg)
+![Softwarevorschau der Verbrauchsseite](assets/vorschau_jpg/camper-control-3.6.2-verbrauch.jpg)
 
 *Softwarevorschau mit Beispielzahlen; nicht die echten Messwerte deines Displays.*
 
@@ -87,7 +85,7 @@ Fünf Felder: Batteriefluss (W), Wasserverbrauch (L), Solar-Tagesertrag (kWh), e
 
 ### 🔔 Meldungen
 
-![Softwarevorschau der Meldungsseite](assets/vorschau_jpg/meldungen.jpg)
+![Softwarevorschau der Meldungsseite](assets/vorschau_jpg/camper-control-3.6.2-meldungen.jpg)
 
 *Softwarevorschau mit fiktiven Warnungen; die reale Anzeige entsteht aus den Sensorwerten.*
 
@@ -99,7 +97,7 @@ Tippen auf das Bluetooth-Symbol der Startseite öffnet eine BLE-Umgebungsliste. 
 
 Die Einstellungen führen zu Tankgröße, SuperSense-Diagnose, Victron-Geräten und Warnschwellen. Die Day/Night-Tasten ändern die Displayhelligkeit.
 
-![Einstellungen 3.6.2 – Softwarevorschau](assets/vorschau_jpg/einstellungen.jpg)
+![Einstellungen 3.6.2 – Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-einstellungen.jpg)
 
 *Aktuelle Softwarevorschau – Version 3.6.2, ohne untere Menüleiste.*
 
