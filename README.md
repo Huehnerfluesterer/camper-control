@@ -25,7 +25,7 @@ Die neue `demo.html` simuliert das 480 × 480-Display mit **anklickbaren Kacheln
 
 ## Das Display
 
-*Aktuelle Softwarevorschauen von Camper Control 3.6.4 mit dem neuen Wohnmobil-/Bluetooth-Logo.*
+*Softwarevorschauen mit dem Wohnmobil-/Bluetooth-Logo. Startseite und Messwertseiten sind unverändert; die neuen Seiten aus 3.6.6/3.6.7 (Tankkalibrierung, Systemdiagnose, Warnschwellen) sind noch nicht abgebildet.*
 
 | Aktuelle Startseite | Hauptmenü |
 |:--:|:--:|
@@ -39,7 +39,7 @@ Die Startseite zeigt **sechs gleich breite Kacheln**: Wasser, Batterie, Solar, L
 
 ### 💧 Frischwasser – SuperSense SSBT
 
-![Frischwasser 3.6.2 – Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-frischwasser.jpg)
+![Frischwasser – Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-frischwasser.jpg)
 
 *Aktuelle Softwarevorschau ohne untere Menüleiste; 60 % sind Beispielwerte.*
 
@@ -49,7 +49,7 @@ Der Wasserverbrauch wird aus der Füllstandsentnahme über 15-Minuten-Zeitfenste
 
 ### 🔋 Batterie – Victron SmartShunt
 
-![Batterie 3.6.2 – Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-batterie.jpg)
+![Batterie – Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-batterie.jpg)
 
 *Aktuelle Softwarevorschau.*
 
@@ -57,7 +57,7 @@ Anzeige von Ladezustand (%) sowie Spannung (V), Strom (A) und verbrauchter Kapaz
 
 ### ☀️ Solar – Victron SmartSolar MPPT
 
-![Solar 3.6.2 – Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-solar.jpg)
+![Solar – Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-solar.jpg)
 
 *Aktuelle Softwarevorschau.*
 
@@ -65,7 +65,7 @@ Anzeige von PV-Leistung (W), Ladestrom (A), Batteriespannung (V), Tagesertrag (k
 
 ### 🔌 Ladegerät – Victron Blue Smart IP22
 
-![Ladegerät 3.6.2 – Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-ladegeraet.jpg)
+![Ladegerät – Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-ladegeraet.jpg)
 
 *Aktuelle Softwarevorschau.*
 
@@ -99,9 +99,9 @@ Tippen auf das Bluetooth-Symbol der Startseite öffnet eine BLE-Umgebungsliste. 
 
 Die Einstellungen führen zu Tankgröße, SuperSense-Diagnose, Victron-Geräten und Warnschwellen. Die Day/Night-Tasten ändern die Displayhelligkeit.
 
-![Einstellungen 3.6.2 – Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-einstellungen.jpg)
+![Einstellungen – Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-einstellungen.jpg)
 
-*Aktuelle Softwarevorschau – Version 3.6.4, ohne untere Menüleiste.*
+*Softwarevorschau eines früheren Stands. Seit 3.6.6 öffnet die Versionszeile die Systemdiagnose.*
 
 
 ## Installation: in drei Schritten

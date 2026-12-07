@@ -7,6 +7,7 @@
 - Tasten leuchten beim Drücken auf; Gedrückthalten zählt fortlaufend weiter.
 - Werte werden sofort nach dem Tippen angezeigt (vorher bis zu 2 s Verzögerung).
 - Logik und gespeicherte Werte unverändert.
+- Dokumentation auf 3.6.7 gebracht: Anleitung (Markdown und PDF) neu gegliedert, Kurzanleitung neu, Versionsangaben auf Projektseite, Assistent und Demo aktualisiert.
 
 ## 3.6.6 – Kalibrierung, Diagnose, Warnungen, automatischer Build (2026-12-07)
 
