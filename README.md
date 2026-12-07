@@ -61,13 +61,13 @@ Anzeige von Ladezustand (%) sowie Spannung (V), Strom (A) und verbrauchter Kapaz
 
 Anzeige von PV-Leistung (W), Ladestrom (A), Batteriespannung (V), Tagesertrag (kWh) und Ladestatus. Der Tagesertrag wird direkt aus dem vom MPPT bereitgestellten `YIELD_TODAY`-Wert gelesen.
 
-### 🔌 Ladegerät – Victron Blue Smart IP22
+### 🔌 Ladegerät – Victron Blue Smart
 
 ![Ladegerät – Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-ladegeraet.jpg)
 
 *Aktuelle Softwarevorschau.*
 
-Anzeige von DC-Ladeleistung (W), Batteriespannung (V), Ladestrom (A) und Ladestatus. Je nach Ladegerät und BLE-Protokoll kann die Kompatibilität abweichen; vorgesehen ist der im Projekt verwendete Victron-BLE-Datentyp.
+Anzeige von DC-Ladeleistung (W), Batteriespannung (V), Ladestrom (A) und Ladestatus. Entwickelt für den Blue Smart IP22. Andere Victron-Blue-Smart-Ladegeräte mit Bluetooth (z. B. IP65, IP67) senden voraussichtlich denselben Datentyp, sind aber nicht getestet. Ladebooster (Orion Smart, Orion XS) nutzen einen anderen Datentyp und werden derzeit nicht unterstützt.
 
 ### 🌡️ Klima – Shelly BLU H&T
 
@@ -110,7 +110,7 @@ Die Einstellungen führen zu Tankgröße, SuperSense-Diagnose, Victron-Geräten 
 
 ## Installation: in drei Schritten
 
-1. [**Einrichtungsassistent auf GitHub Pages öffnen**](https://huehnerfluesterer.github.io/camper-control/einrichten.html). Vorhandene Geräte auswählen, **Bluetooth-MAC** und bei Victron die **32-stelligen BLE-Schlüssel** eingeben; optional Startkachel-Namen ändern. Der Generator unterstützt 16 Kombinationen aus SuperSense, SmartShunt, SmartSolar und IP22, einschließlich der Shelly-/BLE-Basis ohne diese vier Geräte.
+1. [**Einrichtungsassistent auf GitHub Pages öffnen**](https://huehnerfluesterer.github.io/camper-control/einrichten.html). Vorhandene Geräte auswählen, **Bluetooth-MAC** und bei Victron die **32-stelligen BLE-Schlüssel** eingeben; optional Startkachel-Namen ändern. Der Generator unterstützt 16 Kombinationen aus SuperSense, SmartShunt, SmartSolar und Blue-Smart-Ladegerät, einschließlich der Shelly-/BLE-Basis ohne diese vier Geräte.
 2. ZIP lokal herunterladen, **entpacken** und `camper-control.yaml`, `secrets.yaml` sowie alle PNG-Dateien zusammen in den ESPHome-Konfigurationsordner kopieren. Für die manuelle Einrichtung unter [`firmware/`](firmware/) liegt die unveränderte Vollkonfiguration, und [`secrets.example.yaml`](firmware/secrets.example.yaml) ist **nur ein Beispiel**.
 3. ESPHome-Konfiguration prüfen und die Firmware per **USB** auf das GUITION-4848S040 installieren. Nach dem Start die Bluetooth-Werte, Tankgröße, Kalibrierung und gegebenenfalls Shelly-Zuordnung kontrollieren.
 

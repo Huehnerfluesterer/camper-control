@@ -9,6 +9,7 @@
 - Neue Übersicht `assets/vorschau/startseite-alle-16-varianten.png` (aus der Konfiguration nachgezeichnet).
 - Vorschaubilder aktualisiert bzw. neu: Startseite (mit Beispielwerten), Einstellungen, Warnschwellen, SuperSense-Diagnose, Bluetooth-Liste, Tank kalibrieren, System; alle aus der Firmware-Konfiguration nachgezeichnet. README und Anleitung zeigen die neuen Seiten.
 - Texte in Assistent, README und Anleitung angepasst; PDFs neu erzeugt.
+- Ladegerät allgemein als „Victron Blue Smart Ladegerät“ bezeichnet statt nur „IP22“ (Assistent, README, Anleitung, Demo). Interne IDs und `secrets.yaml`-Schlüssel (`ip22_mac`, `ip22_key`) bleiben unverändert, damit bestehende Konfigurationen weiter funktionieren.
 
 ## 3.6.8 – Weniger Stromverbrauch (2026-12-07)
 

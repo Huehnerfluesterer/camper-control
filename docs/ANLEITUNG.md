@@ -12,7 +12,7 @@
 - Für Wasser: SuperSense SSBT (Bluetooth-MAC-Adresse).
 - Für Batterie: Victron SmartShunt (Bluetooth-MAC und 32-stelliger BLE-Schlüssel).
 - Für Solar: Victron SmartSolar MPPT (Bluetooth-MAC und 32-stelliger BLE-Schlüssel).
-- Für Ladegerät: Victron Blue Smart IP22 (Bluetooth-MAC und 32-stelliger BLE-Schlüssel, sofern kompatibel).
+- Für Ladegerät: Victron Blue Smart Ladegerät mit Bluetooth (Bluetooth-MAC und 32-stelliger BLE-Schlüssel). Entwickelt für IP22; IP65/IP67 voraussichtlich kompatibel, aber nicht getestet. Ladebooster (Orion) werden nicht unterstützt.
 - Optional: ein oder zwei Shelly BLU H&T für Innen- und Außentemperatur und Innenluftfeuchtigkeit; unverschlüsselte BTHome-v2-Werbesignale sind erforderlich.
 - Internetzugang auf dem Build-Computer beim ersten Kompilieren (Victron-Komponente aus diesem Repository und Schriftarten).
 
@@ -81,7 +81,7 @@ Die Einstellungsseite enthält **System · Version** (öffnet die Systemdiagnose
 ## 3. Generator verwenden
 
 1. `einrichten.html` auf der GitHub-Pages-Seite öffnen. Du kannst die HTML-Datei auch lokal im Browser öffnen.
-2. SuperSense, SmartShunt, SmartSolar MPPT und/oder IP22 auswählen. Ohne diese Geräte erhältst du die BLE-/Shelly-Basis. Die Startseite zeigt nur die ausgewählten Geräte sowie Innen und Außen.
+2. SuperSense, SmartShunt, SmartSolar MPPT und/oder Blue-Smart-Ladegerät auswählen. Ohne diese Geräte erhältst du die BLE-/Shelly-Basis. Die Startseite zeigt nur die ausgewählten Geräte sowie Innen und Außen.
 3. Den Namen des ESPHome-Geräts eintragen, beispielsweise `camper-control`.
 4. Für ausgewählte Geräte die **Bluetooth-MAC** eintragen. Victron benötigt außerdem den korrekten **32-stelligen BLE-Bindkey** aus der Victron-App, nicht den WLAN-Schlüssel.
 5. Falls gewünscht, kurze Überschriften der vier Hauptkacheln vergeben. Diese ändern den Titel auf der Startseite, nicht die Protokoll-Unterstützung.
