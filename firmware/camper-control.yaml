@@ -1,4 +1,4 @@
-# Camper Control 3.6.9 – Startseite passt sich der Geraeteauswahl an; 3.6.8: frueheres Dimmen/Abschalten; 3.6.7: neue Warnschwellen-Seite; 3.6.6: Tankkalibrierung, Systemdiagnose, Frost-/Batteriewarnung (Hardwaretest ausstehend)
+# Camper Control 3.6.10 – Warnfarben und Batterie-Füllstand auf den Unterseiten; 3.6.9: Startseite passt sich der Geraeteauswahl an; 3.6.8: frueheres Dimmen/Abschalten; 3.6.7: neue Warnschwellen-Seite; 3.6.6: Tankkalibrierung, Systemdiagnose, Frost-/Batteriewarnung (Hardwaretest ausstehend)
 # 3.6.5: BLE-Korrekturen (sichere Geraetewahl, BTHome-Erkennung, UART0-Log)
 # Benoetigt ESPHome 2026.7.0 oder neuer (neues image-Format).
 # Camper Control V3.6: Hamburger-Hauptmenü, dauerhafte Shelly-BLU-H&T-Klimaleiste und Gerätezuordnung.
@@ -1683,6 +1683,26 @@ lvgl:
         pad_all: 0
         shadow_width: 0
         widgets:
+        # Fuellstand der Batterie: waagrechter Balken HINTER dem Symbol.
+        # Das Innere von tc_hero_battery ist transparent, Blitz und Rahmen liegen darueber.
+        # Dunkle Toene, damit der Blitz lesbar bleibt. Farbe nach Warnschwellen.
+        - bar:
+            id: battery_level_bar
+            x: 54
+            y: 47
+            width: 89
+            height: 46
+            min_value: 0
+            max_value: 100
+            value: 0
+            mode: NORMAL
+            animated: false
+            radius: 6
+            bg_color: 1124413
+            border_width: 0
+            indicator:
+              bg_color: 0x2F8F63
+              radius: 6
         - image:
             src: tc_hero_battery
             x: 30
@@ -1805,6 +1825,40 @@ lvgl:
             text_color: 16777215
             width: 90
             id: detail_battery_ah
+    # Warnbox wie beim Wasser; nur sichtbar unterhalb der gelben Schwelle.
+    - button:
+        id: battery_alert_panel
+        x: 16
+        y: 386
+        width: 448
+        height: 42
+        bg_color: 0x3D2630
+        border_width: 1
+        border_color: 0xFF656D
+        radius: 12
+        pad_all: 0
+        shadow_width: 0
+        hidden: true
+        widgets:
+        - image:
+            src: tc_icon_alert_red
+            x: 14
+            y: 9
+            id: battery_alert_red_icon
+        - image:
+            src: tc_icon_alert_yellow
+            x: 14
+            y: 9
+            id: battery_alert_yellow_icon
+            hidden: true
+        - label:
+            id: battery_alert_label
+            x: 46
+            y: 11
+            width: 390
+            text: ""
+            text_font: camper_font_16
+            text_color: 0xFF656D
   - id: charger_page
     bg_color: 726306
     widgets:
@@ -2912,7 +2966,7 @@ lvgl:
             x: 200
             y: 12
             width: 230
-            text: "3.6.9"
+            text: "3.6.10"
             text_font: camper_font_16
             text_color: 16777215
         - label:
@@ -3080,7 +3134,7 @@ lvgl:
             x: 55
             y: 11
             width: 280
-            text: System · Version 3.6.9
+            text: System · Version 3.6.10
             text_font: camper_font_18
             text_color: 15398399
         - image:
@@ -6110,6 +6164,58 @@ interval:
         char buf[64];
         snprintf(buf, sizeof(buf), "%.0f %%", v);
         return std::string(buf);
+      # Gleiche Farblogik wie die Startkachel (Warnschwellen in Prozent).
+      text_color: !lambda |-
+        const float s = id(battery_soc).state;
+        if (isnan(s)) return lv_color_hex(0xFFFFFF);
+        if (s <= id(warn_battery_red)) return lv_color_hex(0xFF656D);
+        if (s <= id(warn_battery_yellow)) return lv_color_hex(0xFFE066);
+        return lv_color_hex(0x65DCA1);
+  - lvgl.bar.update:
+      id: battery_level_bar
+      value: !lambda |-
+        const float s = id(battery_soc).state;
+        return isnan(s) ? 0 : (int) fmaxf(0.0f, fminf(100.0f, s));
+      indicator:
+        bg_color: !lambda |-
+          const float s = id(battery_soc).state;
+          if (!isnan(s) && s <= id(warn_battery_red)) return lv_color_hex(0x9E2F38);
+          if (!isnan(s) && s <= id(warn_battery_yellow)) return lv_color_hex(0x9C7F1F);
+          return lv_color_hex(0x2F8F63);
+  - lvgl.widget.update:
+      id: battery_alert_panel
+      hidden: !lambda |-
+        const float s = id(battery_soc).state;
+        return isnan(s) || s > id(warn_battery_yellow);
+      bg_color: !lambda |-
+        const float s = id(battery_soc).state;
+        return (!isnan(s) && s <= id(warn_battery_red)) ? lv_color_hex(0x3D2630)
+                                                         : lv_color_hex(0x40341F);
+      border_color: !lambda |-
+        const float s = id(battery_soc).state;
+        return (!isnan(s) && s <= id(warn_battery_red)) ? lv_color_hex(0xFF656D)
+                                                         : lv_color_hex(0xFFD659);
+  - lvgl.widget.update:
+      id: battery_alert_red_icon
+      hidden: !lambda |-
+        const float s = id(battery_soc).state;
+        return isnan(s) || s > id(warn_battery_red);
+  - lvgl.widget.update:
+      id: battery_alert_yellow_icon
+      hidden: !lambda |-
+        const float s = id(battery_soc).state;
+        return isnan(s) || s <= id(warn_battery_red) || s > id(warn_battery_yellow);
+  - lvgl.label.update:
+      id: battery_alert_label
+      text: !lambda |-
+        const float s = id(battery_soc).state;
+        if (isnan(s) || s > id(warn_battery_yellow)) return std::string("");
+        return s <= id(warn_battery_red) ? std::string("!! BATTERIE KRITISCH")
+                                         : std::string("! BATTERIE NIEDRIG");
+      text_color: !lambda |-
+        const float s = id(battery_soc).state;
+        return (!isnan(s) && s <= id(warn_battery_red)) ? lv_color_hex(0xFF656D)
+                                                         : lv_color_hex(0xFFD659);
   - lvgl.label.update:
       id: detail_battery_v
       text: !lambda |-
@@ -6209,6 +6315,11 @@ interval:
         if (isnan(id(water_percent).state)) return std::string("-- %");
         snprintf(b, sizeof(b), "%.0f %%", id(water_percent).state);
         return std::string(b);
+      text_color: !lambda |-
+        const float l = id(water_liters).state;
+        if (!isnan(l) && l <= id(warn_water_red)) return lv_color_hex(0xFF656D);
+        if (!isnan(l) && l <= id(warn_water_yellow)) return lv_color_hex(0xFFE066);
+        return lv_color_hex(0xFFFFFF);
   # Warnstufen mit Vorrang fuer Rot. Oberhalb Gelb: keine Warnung.
   # Die Labels bleiben leer, wenn sie nicht benoetigt werden.
   - lvgl.label.update:
@@ -6263,6 +6374,13 @@ interval:
       value: !lambda |-
         const float p = id(water_percent).state;
         return isnan(p) ? 0 : (int) fmaxf(0.0f, fminf(100.0f, p));
+      # Fuellung gelb/rot, sobald die Liter-Warnschwellen erreicht sind.
+      indicator:
+        bg_color: !lambda |-
+          const float l = id(water_liters).state;
+          if (!isnan(l) && l <= id(warn_water_red)) return lv_color_hex(0xFF656D);
+          if (!isnan(l) && l <= id(warn_water_yellow)) return lv_color_hex(0xFFD659);
+          return lv_color_hex(0x24D8ED);
   - lvgl.label.update:
       id: device_solar_status
       text: !lambda |-

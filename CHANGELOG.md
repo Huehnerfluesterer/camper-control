@@ -1,5 +1,13 @@
 # Camper Control – Änderungen
 
+## 3.6.10 – Warnfarben auf den Unterseiten (2026-12-07)
+
+- Batterieseite: Füllstandsbalken im Batteriesymbol (wie beim Wassertank), grün/gelb/rot nach den Warnschwellen. Dunkle Töne, damit der Blitz lesbar bleibt.
+- Batterieseite: Prozentwert in Warnfarbe und Warnbox „! BATTERIE NIEDRIG“ / „!! BATTERIE KRITISCH“ unter den Messwerten.
+- Wasserseite: Tankfüllung und Prozentwert färben sich gelb bzw. rot.
+- Gleiche Logik in allen 16 Generatorvarianten und in der Browser-Demo.
+- Hinweis: Nach dem Update das Display einmal per USB neu installieren.
+
 ## 3.6.9 – Startseite passt sich der Geräteauswahl an (2026-12-07)
 
 - Nur ausgewählte Geräte erhalten eine Startkachel, dazu immer Innen und Außen.

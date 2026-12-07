@@ -1,4 +1,4 @@
-# Camper Control 3.6.9
+# Camper Control 3.6.10
 
 [![Firmware-Build](https://github.com/huehnerfluesterer/camper-control/actions/workflows/firmware-build.yml/badge.svg)](https://github.com/huehnerfluesterer/camper-control/actions/workflows/firmware-build.yml)
 
@@ -6,13 +6,13 @@
 
 [**Einrichtungsassistent**](https://huehnerfluesterer.github.io/camper-control/einrichten.html) · [**Interaktive Display-Demo**](https://huehnerfluesterer.github.io/camper-control/demo.html) · [**Kurzanleitung (1 Seite)**](docs/KURZANLEITUNG.pdf) · [**Installationsanleitung (PDF)**](docs/ANLEITUNG.pdf) · [**Anleitung als Markdown**](docs/ANLEITUNG.md)
 
-> **Status:** Version **3.6.9**. Hauptkonfiguration und alle 16 Generatorvarianten bestehen `esphome config` (ESPHome 2026.11.2); der vollständige Build läuft ab jetzt automatisch über GitHub Actions (Abzeichen oben). **Benötigt ESPHome 2026.7.0 oder neuer.** Eine vollständige ESPHome-Kompilierung und ein systematischer Praxistest aller 16 Gerätevarianten sind noch **nicht** nachgewiesen. Die Versionsbezeichnung ist keine Zertifizierung der Hardwarekompatibilität.
+> **Status:** Version **3.6.10**. Hauptkonfiguration und alle 16 Generatorvarianten bestehen `esphome config` (ESPHome 2026.11.2); der vollständige Build läuft ab jetzt automatisch über GitHub Actions (Abzeichen oben). **Benötigt ESPHome 2026.7.0 oder neuer.** Eine vollständige ESPHome-Kompilierung und ein systematischer Praxistest aller 16 Gerätevarianten sind noch **nicht** nachgewiesen. Die Versionsbezeichnung ist keine Zertifizierung der Hardwarekompatibilität.
 
 ## Interaktive Browser-Demo ausprobieren
 
 ![Interaktive Browser-Demo mit verstellbaren Messwerten](assets/vorschau_jpg/camper-control-3.6.2-live-demo-browser.jpg)
 
-[**Camper Control 3.6.9 direkt im Browser testen**](https://huehnerfluesterer.github.io/camper-control/demo.html)
+[**Camper Control 3.6.10 direkt im Browser testen**](https://huehnerfluesterer.github.io/camper-control/demo.html)
 
 Die neue `demo.html` simuliert das 480 × 480-Display mit **anklickbaren Kacheln**, Hamburger-Menü, Zurück-Pfeilen und allen 16 Seiten. Rechts kannst du Wasserstand, Batterieladung, Solar-/Ladeleistung, Temperaturen, Luftfeuchtigkeit und Wasserverbrauch ändern. Die Testszenarien **Normal**, **Wasser kritisch**, **Batterie niedrig**, **Sensoren fehlen** und **Alles voll** zeigen Warnungen und Werte in Echtzeit. Auch die Bluetooth-Umgebungsliste, die Shelly-Zuordnung und Warnschwellen sind als Simulation bedienbar.
 
@@ -51,7 +51,7 @@ Der Wasserverbrauch wird aus der Füllstandsentnahme über 15-Minuten-Zeitfenste
 
 *Aktuelle Softwarevorschau.*
 
-Anzeige von Ladezustand (%) sowie Spannung (V), Strom (A) und verbrauchter Kapazität (Ah). Die Ah-Angabe stammt vom **SmartShunt-Zähler seit dessen Synchronisation/Vollladung**, nicht automatisch aus den letzten 24 Stunden. Der Batteriefluss in der Verbrauchsübersicht wird aus Batteriespannung × Strom berechnet und zeigt die **Nettoleistung an der Batterie**, nicht den gesamten Verbrauch aller 12-V-Geräte.
+Anzeige von Ladezustand (%) mit Füllstandsgrafik im Batteriesymbol sowie Spannung (V), Strom (A) und verbrauchter Kapazität (Ah). Grafik und Prozentwert färben sich gelb bzw. rot, sobald die Warnschwellen erreicht sind. Die Ah-Angabe stammt vom **SmartShunt-Zähler seit dessen Synchronisation/Vollladung**, nicht automatisch aus den letzten 24 Stunden. Der Batteriefluss in der Verbrauchsübersicht wird aus Batteriespannung × Strom berechnet und zeigt die **Nettoleistung an der Batterie**, nicht den gesamten Verbrauch aller 12-V-Geräte.
 
 ### ☀️ Solar – Victron SmartSolar MPPT
 
@@ -127,7 +127,7 @@ Details mit Fehlersuche: [**Installationsanleitung**](docs/ANLEITUNG.md) oder [*
 ├── index.html               # GitHub-Pages-Startseite
 ├── demo.html                # Bebilderte Funktionsübersicht
 ├── firmware/
-│   ├── camper-control.yaml  # Vollausstattung, aktuelle Version 3.6.9
+│   ├── camper-control.yaml  # Vollausstattung, aktuelle Version 3.6.10
 │   ├── secrets.example.yaml # Platzhalter, niemals echte Schlüssel hochladen
 │   └── *.png                # PNGs, direkt neben der YAML erforderlich
 ├── assets/
@@ -150,9 +150,13 @@ Details mit Fehlersuche: [**Installationsanleitung**](docs/ANLEITUNG.md) oder [*
 
 ## Version
 
-**Camper Control 3.6.9** · 7. Dezember 2026 · [Änderungsübersicht](CHANGELOG.md)
+**Camper Control 3.6.10** · 7. Dezember 2026 · [Änderungsübersicht](CHANGELOG.md)
 
 
+
+## Neu in Version 3.6.10
+
+- **Warnfarben auf den Unterseiten:** Auf der Batterieseite füllt sich das Batteriesymbol jetzt wie der Wassertank, grün, gelb oder rot nach deinen Warnschwellen. Der Prozentwert hat dieselbe Farbe, darunter erscheint bei Bedarf „! BATTERIE NIEDRIG“ bzw. „!! BATTERIE KRITISCH“. Auf der Wasserseite färben sich Tankfüllung und Prozentwert ebenfalls gelb bzw. rot.
 
 ## Neu in Version 3.6.9
 

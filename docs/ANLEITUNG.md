@@ -1,6 +1,6 @@
-# Camper Control 3.6.9 – Installations- und Bedienungsanleitung
+# Camper Control 3.6.10 – Installations- und Bedienungsanleitung
 
-**Geltungsbereich:** GUITION-4848S040, ESP32-S3, 480 × 480 Pixel. Stand: Version 3.6.9, 7. Dezember 2026. Benötigt **ESPHome 2026.7.0 oder neuer**. Hauptkonfiguration und alle 16 Gerätevarianten werden automatisch über GitHub Actions kompiliert; ein Praxistest aller Gerätekombinationen auf echter Hardware steht noch aus.
+**Geltungsbereich:** GUITION-4848S040, ESP32-S3, 480 × 480 Pixel. Stand: Version 3.6.10, 7. Dezember 2026. Benötigt **ESPHome 2026.7.0 oder neuer**. Hauptkonfiguration und alle 16 Gerätevarianten werden automatisch über GitHub Actions kompiliert; ein Praxistest aller Gerätekombinationen auf echter Hardware steht noch aus.
 
 ![Camper Control – aktuelles Logo](../assets/branding/camper-control-logo-pdf.jpg){ width=94% }
 
@@ -16,8 +16,9 @@
 - Optional: ein oder zwei Shelly BLU H&T für Innen- und Außentemperatur und Innenluftfeuchtigkeit; unverschlüsselte BTHome-v2-Werbesignale sind erforderlich.
 - Internetzugang auf dem Build-Computer beim ersten Kompilieren (Victron-Komponente aus diesem Repository und Schriftarten).
 
-## Neu in den Versionen 3.6.5 bis 3.6.9
+## Neu in den Versionen 3.6.5 bis 3.6.10
 
+- **3.6.10:** Batterieseite mit Füllstandsgrafik im Batteriesymbol; Batterie- und Wasserseite färben Füllung und Prozentwert gelb/rot nach den Warnschwellen, die Batterieseite zeigt zusätzlich eine Warnbox.
 - **3.6.9:** Die Startseite zeigt nur Kacheln für ausgewählte Geräte (plus Innen und Außen) und verteilt sie größer.
 - **3.6.8:** Stromsparen: Dimmen nach 15 s, Beleuchtung aus nach 45 s ohne Berührung.
 - **3.6.7:** Seite *Warnschwellen* neu gestaltet: runde „–“/„+“-Tasten, Wert in der Mitte, sofortige Anzeige, Gedrückthalten zählt weiter.
@@ -52,7 +53,7 @@ Die Frischwasserseite zeigt den Füllstand in **Prozent** und **Liter**. Die Tan
 
 ![Batterie](../assets/vorschau_jpg/batterie.jpg){ width=62% }
 
-Die Batterieseite zeigt Ladezustand (%), Spannung (V), Strom (A) und verbrauchte Kapazität (Ah). Die Ah-Angabe stammt vom SmartShunt-Zähler und ist **kein** automatischer 24-h-Verbrauch.
+Die Batterieseite zeigt Ladezustand (%) mit Füllstandsgrafik im Batteriesymbol, Spannung (V), Strom (A) und verbrauchte Kapazität (Ah). Ab der gelben bzw. roten Warnschwelle färben sich Grafik und Prozentwert entsprechend, und unten erscheint eine Warnbox. Die Ah-Angabe stammt vom SmartShunt-Zähler und ist **kein** automatischer 24-h-Verbrauch.
 
 ### Solar
 

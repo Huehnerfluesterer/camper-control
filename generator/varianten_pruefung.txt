@@ -1,1 +1,1 @@
-Camper Control 3.6.9 – 16/16 YAML-Varianten mit esphome config (ESPHome 2026.11.2) erfolgreich validiert. Vollständige Kompilierung über GitHub Actions (firmware-build.yml).
+Camper Control 3.6.10 – 16/16 YAML-Varianten mit esphome config (ESPHome 2026.11.2) erfolgreich validiert. Vollständige Kompilierung über GitHub Actions (firmware-build.yml).
