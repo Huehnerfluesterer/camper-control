@@ -21,7 +21,9 @@ logger:
   # sind auf dem 4848S040 belegt; die USB-C-Buchse laeuft ueber den USB-UART-Wandler.
   hardware_uart: UART0
 external_components:
-- source: github://Fabian-Schmidt/esphome-victron_ble
+# 3.6.6: korrigierte Kopie der Victron-Komponente aus diesem Repository (Ordner components/).
+# Grund: Original laesst sich mit ESPHome >= 2026.5 nicht kompilieren. Details: components/victron_ble/HERKUNFT.md
+- source: github://Huehnerfluesterer/camper-control@main
   components:
   - victron_ble
   refresh: 1d
