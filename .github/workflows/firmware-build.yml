@@ -1,1 +1,88 @@
+name: Firmware-Build
+
+# Baut die Hauptkonfiguration und alle 16 Generatorvarianten mit ESPHome.
+# Laeuft bei Aenderungen an Firmware, Generator oder Assistent sowie manuell.
+on:
+  push:
+    paths:
+      - "firmware/**"
+      - "generator/**"
+      - "einrichten.html"
+      - "tools/**"
+      - ".github/workflows/firmware-build.yml"
+  pull_request:
+    paths:
+      - "firmware/**"
+      - "generator/**"
+      - "einrichten.html"
+      - "tools/**"
+      - ".github/workflows/firmware-build.yml"
+  workflow_dispatch:
+    inputs:
+      nur_hauptkonfiguration:
+        description: "Nur die Hauptkonfiguration bauen (schneller)"
+        type: boolean
+        default: false
+
+env:
+  # ESPHome-Version bewusst festlegen; beim Aktualisieren hier anpassen.
+  ESPHOME_VERSION: "2026.11.2"
+
+jobs:
+  konsistenz:
+    name: Konsistenz pruefen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/check_consistency.py
+
+  build:
+    name: Build ${{ matrix.variant }}
+    needs: konsistenz
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [main, "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"]
+    steps:
+      - name: Variante ueberspringen (nur Hauptkonfiguration gewaehlt)
+        if: ${{ github.event.inputs.nur_hauptkonfiguration == 'true' && matrix.variant != 'main' }}
+        run: echo "Uebersprungen"
+
+      - uses: actions/checkout@v4
+        if: ${{ github.event.inputs.nur_hauptkonfiguration != 'true' || matrix.variant == 'main' }}
+
+      - uses: actions/setup-python@v5
+        if: ${{ github.event.inputs.nur_hauptkonfiguration != 'true' || matrix.variant == 'main' }}
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: ESPHome installieren
+        if: ${{ github.event.inputs.nur_hauptkonfiguration != 'true' || matrix.variant == 'main' }}
+        run: pip install "esphome==${ESPHOME_VERSION}"
+
+      - name: Toolchain-Cache
+        if: ${{ github.event.inputs.nur_hauptkonfiguration != 'true' || matrix.variant == 'main' }}
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio
+            ~/.cache/pip
+          key: pio-${{ env.ESPHOME_VERSION }}-${{ runner.os }}
+
+      - name: Variante erzeugen
+        if: ${{ github.event.inputs.nur_hauptkonfiguration != 'true' || matrix.variant == 'main' }}
+        run: python tools/build_variants.py --variant "${{ matrix.variant }}" --out build
+
+      - name: Konfiguration pruefen
+        if: ${{ github.event.inputs.nur_hauptkonfiguration != 'true' || matrix.variant == 'main' }}
+        run: esphome config "build/variant-${{ matrix.variant }}/camper-control.yaml" > /dev/null
+
+      - name: Kompilieren
+        if: ${{ github.event.inputs.nur_hauptkonfiguration != 'true' || matrix.variant == 'main' }}
+        run: esphome compile "build/variant-${{ matrix.variant }}/camper-control.yaml"
 
