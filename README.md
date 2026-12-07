@@ -156,7 +156,7 @@ Details mit Fehlersuche: [**Installationsanleitung**](docs/ANLEITUNG.md) oder [*
 
 ## Neu in Version 3.6.10
 
-- **Warnfarben auf den Unterseiten:** Auf der Batterieseite füllt sich das Batteriesymbol jetzt wie der Wassertank, grün, gelb oder rot nach deinen Warnschwellen. Der Prozentwert hat dieselbe Farbe, darunter erscheint bei Bedarf „! BATTERIE NIEDRIG“ bzw. „!! BATTERIE KRITISCH“. Auf der Wasserseite färben sich Tankfüllung und Prozentwert ebenfalls gelb bzw. rot.
+- **Warnfarben auf den Unterseiten:** Auf der Batterieseite füllt sich das Batteriesymbol jetzt wie der Wassertank, grün, gelb oder rot nach deinen Warnschwellen. Der Prozentwert hat dieselbe Farbe, darunter erscheint bei Bedarf „! BATTERIE NIEDRIG“ bzw. „!! BATTERIE KRITISCH“. Auf der Wasserseite färben sich Tankfüllung und Prozentwert ebenfalls gelb bzw. rot, die Warnbox hat jetzt denselben Stil wie bei der Batterie.
 
 ## Neu in Version 3.6.9
 

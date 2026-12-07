@@ -4,7 +4,7 @@
 
 - Batterieseite: Füllstandsbalken im Batteriesymbol (wie beim Wassertank), grün/gelb/rot nach den Warnschwellen. Dunkle Töne, damit der Blitz lesbar bleibt.
 - Batterieseite: Prozentwert in Warnfarbe und Warnbox „! BATTERIE NIEDRIG“ / „!! BATTERIE KRITISCH“ unter den Messwerten.
-- Wasserseite: Tankfüllung und Prozentwert färben sich gelb bzw. rot.
+- Wasserseite: Tankfüllung und Prozentwert färben sich gelb bzw. rot. Die Warnbox sitzt jetzt wie auf der Batterieseite in voller Breite unter der Karte.
 - Gleiche Logik in allen 16 Generatorvarianten und in der Browser-Demo.
 - Hinweis: Nach dem Update das Display einmal per USB neu installieren.
 
