@@ -139,7 +139,7 @@ Details mit Fehlersuche: [**Installationsanleitung**](docs/ANLEITUNG.md) oder [*
 ## Technischer Status und Grenzen
 
 - ESPHome-Basis: ESP32-S3 (ESP-IDF), LVGL, BLE-Tracker und SuperSense-BLE-Client.
-- Victron via externem ESPHome-Komponent: [`Fabian-Schmidt/esphome-victron_ble`](https://github.com/Fabian-Schmidt/esphome-victron_ble). Der erste Build benötigt dafür und für Schriftarten eine Internetverbindung auf dem Build-Rechner.
+- Victron über die ESPHome-Komponente [`Fabian-Schmidt/esphome-victron_ble`](https://github.com/Fabian-Schmidt/esphome-victron_ble), als korrigierte Kopie im Ordner [`components/victron_ble`](components/victron_ble/HERKUNFT.md), weil das Original mit aktuellen ESPHome-Versionen nicht mehr kompiliert. Der erste Build benötigt dafür und für Schriftarten eine Internetverbindung auf dem Build-Rechner.
 - Die **aktuelle Versionsbezeichnung** enthält kein „BETA“. Trotzdem ist der vollständige Firmware-Build noch nicht unabhängig verifiziert; die Sensor-Kalibrierung und BTHome-Auswertung müssen mit echter Hardware geprüft werden.
 - Nicht ausgewählte Messgeräte bleiben als leere `--`-Kacheln sichtbar. Das verhindert unnötige Änderungen am festen Layout und an den Messwert-IDs.
 - **Keine Cloud** für die Anzeigen vorgesehen, kein vorkonfiguriertes WLAN.

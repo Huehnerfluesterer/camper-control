@@ -7,6 +7,8 @@
 - **Frostwarnung** (Außensensor): gelb ≤ 3 °C, rot ≤ 0 °C, 1 K Hysterese.
 - **Batteriewarnung** Shelly innen/außen (BTHome 0x01): gelb ≤ 15 %, rot ≤ 5 %, Entwarnung ab 25 %. Beim Lösen eines Sensors verschwindet die Warnung.
 - Meldungszentrale von 4 auf 7 Warnplätze erweitert (Blättern wie bisher, 3 pro Seite).
+- **Build-Korrektur Victron:** Die externe Komponente `Fabian-Schmidt/esphome-victron_ble` (Stand Juni 2025) kompiliert ab ESPHome 2026.5 nicht mehr (`str_snprintf` nicht deklariert). Eine korrigierte Kopie liegt jetzt in `components/victron_ble/` (Korrektur aus Upstream-PR #148, Herkunft und Lizenz in `HERKUNFT.md` und `LICENSE`) und wird über `github://Huehnerfluesterer/camper-control@main` eingebunden. Betrifft 14 der 16 Varianten (alle mit SmartShunt, Solar oder Ladegerät).
+- GitHub-Workflow: `cache: pip` entfernt (brach ohne `requirements.txt` ab); Build startet auch bei Änderungen in `components/`.
 - **GitHub Actions:** Workflow `firmware-build.yml` mit Konsistenzprüfung (`tools/check_consistency.py`) und Kompilierung von Hauptkonfiguration + 16 Varianten (`tools/build_variants.py`). README mit Build-Abzeichen.
 
 **Prüfstatus:** `esphome config` für Hauptkonfiguration und alle 16 Varianten erfolgreich (ESPHome 2026.11.2); neue Meldungslogik separat mit g++ getestet. Erster vollständiger Compile erfolgt im GitHub-Workflow; Hardwaretest steht aus. Web-Demo, PDF-Anleitungen und Vorschaubilder zeigen die neuen Seiten noch nicht.
