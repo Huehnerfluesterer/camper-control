@@ -189,7 +189,3 @@ Der BLE-Tracker scannt weiterhin **ausschliesslich passiv** und wird zur Laufzei
 - Robusterer BTHome-Parser (Tastendruck- und Geraete-ID-Pakete brechen die Auswertung nicht mehr ab).
 
 Details und Testanleitung: [BLUETOOTH_3_6_5.md](BLUETOOTH_3_6_5.md).
-
-## Automatischer Build (GitHub Actions)
-
-Der Workflow `.github/workflows/firmware-build.yml` läuft bei jeder Änderung an `firmware/`, `generator/`, `einrichten.html` oder `tools/`. Er prüft zuerst mit `tools/check_consistency.py`, dass Assistent, Vorlagen und Hauptkonfiguration zusammenpassen, und kompiliert dann die Hauptkonfiguration und alle 16 Varianten parallel mit Beispiel-Secrets. Manuell starten: *Actions → Firmware-Build → Run workflow* (optional nur Hauptkonfiguration). Lokal: `python tools/build_variants.py --variant all --out build`.
