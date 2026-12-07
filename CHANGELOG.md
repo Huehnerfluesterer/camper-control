@@ -1,5 +1,14 @@
 # Camper Control – Änderungen
 
+## 3.6.9 – Startseite passt sich der Geräteauswahl an (2026-12-07)
+
+- Nur ausgewählte Geräte erhalten eine Startkachel, dazu immer Innen und Außen.
+- Layout je Kachelanzahl: 6 → 3 × 2 (unverändert), 5 → 2 × 2 + eine breite, 4 → 2 × 2 groß, 3 → 2 + eine breite, 2 (nur Klima) → zwei breite.
+- Inhalt größerer Kacheln senkrecht zentriert; Pfeil und Fortschrittsbalken passen sich der Breite an.
+- Technisch: alle sechs Kachel-Widgets bleiben in jeder Variante (gleiche IDs für die Anzeige-Updates); nicht ausgewählte sind ausgeblendet. Variante mit allen vier Geräten ist unverändert.
+- Neue Übersicht `assets/vorschau/startseite-alle-16-varianten.png` (aus der Konfiguration nachgezeichnet).
+- Texte in Assistent, README und Anleitung angepasst; PDFs neu erzeugt.
+
 ## 3.6.8 – Weniger Stromverbrauch (2026-12-07)
 
 - Display dimmt nach 15 s ohne Berührung (vorher 30 s), Beleuchtung aus nach 45 s (vorher 90 s).
