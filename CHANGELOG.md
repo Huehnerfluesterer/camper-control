@@ -1,0 +1,72 @@
+# Camper Control – Änderungen
+
+## 3.6.6 – Kalibrierung, Diagnose, Warnungen, automatischer Build (2026-12-07)
+
+- **Tankkalibrierung am Display** (neue Seite über *SuperSense Diagnose*): Leer- und Vollwert per 2-Sekunden-Druck übernehmen, dauerhaft gespeichert, mit Plausibilitätsprüfung (aktueller Messwert, mindestens 100 Rohwert-Einheiten Abstand). Wasserstand und Verbrauch rechnen jetzt mit Zwei-Punkt-Kalibrierung. Der Vollwert war vorher fest 2500 und ging nicht in den Flash.
+- **Systemdiagnose-Seite** (über die Versionszeile in den Einstellungen): Laufzeit, Reset-Grund, Heap aktuell/minimal, größter Block, PSRAM, Loop-Zeit, BLE-Pakete pro Minute, SuperSense-Verbindungen; Aktualisierung alle 10 s, kritische Werte farbig.
+- **Frostwarnung** (Außensensor): gelb ≤ 3 °C, rot ≤ 0 °C, 1 K Hysterese.
+- **Batteriewarnung** Shelly innen/außen (BTHome 0x01): gelb ≤ 15 %, rot ≤ 5 %, Entwarnung ab 25 %. Beim Lösen eines Sensors verschwindet die Warnung.
+- Meldungszentrale von 4 auf 7 Warnplätze erweitert (Blättern wie bisher, 3 pro Seite).
+- **GitHub Actions:** Workflow `firmware-build.yml` mit Konsistenzprüfung (`tools/check_consistency.py`) und Kompilierung von Hauptkonfiguration + 16 Varianten (`tools/build_variants.py`). README mit Build-Abzeichen.
+
+**Prüfstatus:** `esphome config` für Hauptkonfiguration und alle 16 Varianten erfolgreich (ESPHome 2026.11.2); neue Meldungslogik separat mit g++ getestet. Erster vollständiger Compile erfolgt im GitHub-Workflow; Hardwaretest steht aus. Web-Demo, PDF-Anleitungen und Vorschaubilder zeigen die neuen Seiten noch nicht.
+
+## 3.6.5 – Bluetooth- und Wartungskorrekturen (2026-12-07)
+
+**Bluetooth**
+- Behoben: Beim Tippen auf einen Listeneintrag konnte bei voller Liste (30 Geräte) ein anderes Gerät als das angezeigte als Klimasensor zugeordnet werden. Jede Zeile merkt sich jetzt ihre MAC-Adresse.
+- Behoben: Der BTHome-Parser verwarf ganze Pakete, sobald ein Tastendruck (0x3A), „Batterie schwach“ (0x15), Licht (0x1E) oder Geräte-/Firmware-ID (0xF0–0xF2) enthalten war. Diese Felder werden jetzt übersprungen.
+- Behoben: Gerätenamen werden UTF-8-sicher gekürzt und von Steuerzeichen befreit.
+- Neu: BTHome-Sensoren werden im passiven Scan an der Service-UUID 0xFCD2 erkannt, als „BTHome-Sensor“ beschriftet und oben einsortiert.
+- Neu: Liste wird beim Öffnen und Blättern sofort aktualisiert (zusätzlich alle 6 s); nach „Zurück“ aus der Zuordnung bleibt sie gefüllt.
+- Geändert: Scanfenster 150 ms von 320 ms (vorher ESPHome-Standard 30 ms). Bei SuperSense-Verbindungsproblemen testweise wieder entfernen.
+- Geändert: Der Namens-Cache im Flash speichert nur noch BTHome- und zugeordnete Sensoren.
+- Unverändert: ausschließlich passiver Scan, keine Laufzeit-Umschaltung des Trackers.
+
+**System**
+- Logger auf `UART0` statt `USB_SERIAL_JTAG`. GPIO19/20 sind auf dem 4848S040 Touch- bzw. Displayleitungen; Logs kommen jetzt über die USB-C-Buchse.
+- Neu: Diagnose im Log (Tag `diag`): freier Heap, größter Block, PSRAM jede Minute, Reset-Grund nach dem Start.
+- Wasserverbrauch: Eine Datenlücke von über 15 min löscht nicht mehr die 24-h-Historie.
+- `image:` auf das neue Plattform-Format umgestellt (altes Format entfällt mit ESPHome 2027.1.0). **Benötigt ESPHome ≥ 2026.7.0.**
+- Generator: Kachelüberschriften werden in Anführungszeichen eingesetzt (Namen wie „On“, „12“ oder „- Tank“ brechen die YAML nicht mehr).
+
+**Prüfstatus:** Hauptkonfiguration und alle 16 Varianten bestehen `esphome config` mit ESPHome 2026.11.2. Vollständige Kompilierung und Hardwaretest stehen aus. Die PDF-Anleitungen und Vorschaubilder zeigen noch Stand 3.6.4.
+
+## 3.6.4 – Bluetooth-Stabilitaetsmodus (2026-12-07)
+
+- **Absturzverdacht:** 3.6.3 stoppte und startete den ESP32-BLE-Tracker beim Oeffnen und Verlassen der Bluetooth-Geräteliste.
+- **Sicherheitsfix:** aktiven Scan und dessen Laufzeit-Umschaltung vorlaeufig ausgeschaltet. Normalbetrieb, Liste und Shelly-Zuordnung verwenden durchgaengig den passiven Scan.
+- **LVGL-Entlastung:** die BLE-Liste wird alle **6 Sekunden** statt alle 2 Sekunden neu gezeichnet.
+- Namen aus BLE-Werbesignalen und bereits gespeicherte Namen bleiben verfuegbar. Namen aus Scan-Responses, die einen aktiven Scan erfordern, koennen fehlen.
+- SuperSense-GATT-Startsequenz, Victron-Empfang, Shelly-Messwerte und die 16 Generatorvarianten bleiben im Code vorhanden.
+- Das ist eine **vorsichtige Stabilitaetsfassung**, keine nachgewiesene Hardware-Reparatur. USB-Logs bei einem weiteren Hänger benoetigt.
+
+## 3.6.3 – BLE-Namenssuche (2026-12-05, in 3.6.4 wieder deaktiviert)
+
+- Aktive BLE-Suche nur beim Öffnen der Bluetooth-Liste beziehungsweise Shelly-Zuordnung (maximal 30 Sekunden).
+- Nach Schließen der Liste und nach Zeitablauf automatischer Wechsel zurück zum passiven Scan.
+- Zuletzt empfangene BLE-Namen MAC-gebunden über Neustarts speichern (begrenzter Flash-Cache).
+- SuperSense-GATT-Startsequenz und passive Victron-/Shelly-Datenverarbeitung unverändert.
+- Hardwaretest des dynamischen Moduswechsels steht aus.
+
+## Branding-Aktualisierung – 4. Dezember 2026
+
+- Aktuelles Camper-Control-Logo des Projektinhabers mit Bluetooth-Symbol eingebunden.
+- Neue Logo-Grafiken für Display, Online-Demo, Generator, Website, README und PDF-Dokumentation.
+- Keine Änderung am Bluetooth-Protokoll oder an den Sensorberechnungen.
+
+## 3.6.2 – 2026-12-03 (aktuelle Veröffentlichung)
+
+- Versionsbezeichnung ohne „BETA“; Einstellungsanzeige auf **Version 3.6.2** angepasst.
+- Sechs gleich große Startkacheln: Wasser, Batterie, Solar, Ladegerät, Innen, Außen.
+- Hamburger-Menü ausschließlich auf der Startseite: Verbrauch, Meldungen, Klimasensoren, Einstellungen.
+- Unterseiten nur mit Zurück-Pfeil; untere Klimaleiste und roter Menüpunkt entfallen.
+- SuperSense, Victron-Daten, Bluetooth-Scanner, Wasserverbrauch, Reichweite und Meldungslogik aus vorherigen Entwicklungsständen übernommen.
+- Neu: GitHub-Pages-Einrichtungsassistent für 16 Kombinationen, bebilderte README, HTML-Galerie und Installationsanleitung.
+
+**Prüfstatus:** Struktur-/Gerätevarianten-Prüfung abgeschlossen; vollständige ESPHome-Kompilierung und umfassende Hardwaretests stehen noch aus. Keine Aussage über zertifizierte Stabilität.
+
+### Web-Demo (zur Firmware-Version 3.6.2)
+
+- Interaktive `demo.html` mit simulierten Messwerten, Szenarien und Navigation über alle 16 Seiten.
+- Startseite und README verlinken die Demo. Kein Eingriff in ESPHome-Firmware oder Konfiguration.
