@@ -7,6 +7,7 @@
 - Inhalt größerer Kacheln senkrecht zentriert; Pfeil und Fortschrittsbalken passen sich der Breite an.
 - Technisch: alle sechs Kachel-Widgets bleiben in jeder Variante (gleiche IDs für die Anzeige-Updates); nicht ausgewählte sind ausgeblendet. Variante mit allen vier Geräten ist unverändert.
 - Neue Übersicht `assets/vorschau/startseite-alle-16-varianten.png` (aus der Konfiguration nachgezeichnet).
+- Vorschaubilder aktualisiert bzw. neu: Startseite (mit Beispielwerten), Einstellungen, Warnschwellen, SuperSense-Diagnose, Bluetooth-Liste, Tank kalibrieren, System; alle aus der Firmware-Konfiguration nachgezeichnet. README und Anleitung zeigen die neuen Seiten.
 - Texte in Assistent, README und Anleitung angepasst; PDFs neu erzeugt.
 
 ## 3.6.8 – Weniger Stromverbrauch (2026-12-07)

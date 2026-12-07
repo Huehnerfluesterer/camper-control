@@ -28,7 +28,7 @@ Alle Details stehen im [CHANGELOG](../CHANGELOG.md).
 
 ## 2. Die Oberfläche
 
-Die Bilder in diesem Kapitel sind Softwarevorschauen früherer Versionen. Startseite und Messwertseiten sehen unverändert aus; die neuen Seiten aus 3.6.6/3.6.7 sind noch nicht abgebildet.
+Die Bilder in dieser Anleitung sind Softwarevorschauen. Startseite, Einstellungen und die neuen Seiten sind aus der Firmware-Konfiguration von 3.6.9 nachgezeichnet (mit Beispielwerten); die Messwertseiten stammen aus einem früheren Stand, sehen aber unverändert aus.
 
 ### Startseite
 
@@ -106,6 +106,8 @@ Die Einstellungsseite enthält **System · Version** (öffnet die Systemdiagnose
 
 Die Werkswerte (Leer 0, Voll 2500) stammen aus einem Kanister-Test und passen selten genau zu einem eingebauten Wohnmobiltank.
 
+![Tank kalibrieren](../assets/vorschau_jpg/tank_kalibrieren.jpg){ width=55% }
+
 1. **Einstellungen → SuperSense Diagnose → Tank kalibrieren** öffnen. Oben steht der aktuelle SuperSense-Rohwert mit seinem Alter.
 2. Tank vollständig leeren und etwa 1 Minute warten, bis der Wert stabil ist. Dann **LEER übernehmen** 2 Sekunden gedrückt halten.
 3. Tank ganz füllen, wieder etwa 1 Minute warten und **VOLL übernehmen** 2 Sekunden gedrückt halten.
@@ -116,10 +118,12 @@ Die Werkswerte (Leer 0, Voll 2500) stammen aus einem Kanister-Test und passen se
 
 1. Shelly aktivieren und sicherstellen, dass unverschlüsselte BTHome-v2-Werbesignale gesendet werden.
 2. Auf der Startseite das Hamburger-Menü öffnen und **Klimasensoren** wählen.
-3. **Bluetooth-Geräte auswählen** öffnen. Shelly-Sensoren stehen **ganz oben** in der Liste, mit ihrem Namen oder als „BTHome-Sensor“. Ein Druck auf die Shelly-Taste sendet sofort ein Signal.
+3. **Bluetooth-Geräte auswählen** öffnen. Shelly-Sensoren stehen **ganz oben** in der Liste (Beispiel: die ersten beiden Einträge im Bild unten), mit ihrem Namen oder als „BTHome-Sensor“. Ein Druck auf die Shelly-Taste sendet sofort ein Signal.
 4. Den Sensor antippen und als **Innen** zuordnen. Innen zeigt Temperatur und Luftfeuchtigkeit.
 5. Einen zweiten Shelly als **Außen** zuordnen. Außen zeigt die Temperatur und liefert die Frostwarnung. Den Außensensor schattig und spritzwassergeschützt montieren.
 6. Auf der Startseite kontrollieren, dass Temperaturen und Luftfeuchte erscheinen. Bei fehlenden oder verschlüsselten Signalen bleibt `--` stehen.
+
+![Bluetooth-Liste mit Shelly-Sensoren oben (Beispieladressen)](../assets/vorschau_jpg/ble_scan.jpg){ width=55% }
 
 Die Bluetooth-Liste arbeitet ausschließlich mit **passivem** Scan. Geräte, die ihren Namen nur auf aktive Anfrage senden, erscheinen als „Ohne Namen“; die Zuordnung funktioniert trotzdem über die MAC-Adresse.
 
@@ -147,6 +151,8 @@ Die Wassertemperatur wird vom derzeitigen Sensor-Setup nicht geliefert; darum st
 
 ## 9. Meldungen und Warnschwellen
 
+![Warnschwellen](../assets/vorschau_jpg/settings_warn.jpg){ width=55% }
+
 **Warnschwellen einstellen:** *Einstellungen → Warnschwellen.* Für Frischwasser (Liter) und Batterie (Prozent) gibt es je eine gelbe und eine rote Schwelle. Mit den runden Tasten **–** und **+** ändert sich der Wert sofort; gedrückt halten zählt schnell weiter. Gelb bleibt immer oberhalb von Rot. Die Werte bleiben nach einem Neustart erhalten.
 
 **Automatische Warnungen:**
@@ -162,6 +168,8 @@ Die Wassertemperatur wird vom derzeitigen Sensor-Setup nicht geliefert; darum st
 Datenausfälle werden erst gemeldet, wenn vorher überhaupt Messwerte verfügbar waren. Wird ein Shelly gelöst, verschwinden seine Warnungen ohne Meldung. Der Ereignisverlauf umfasst maximal 20 Zustandsänderungen, liegt im RAM und ist nach einem Neustart leer.
 
 ## 10. Diagnose, Sicherheit und Fehlerbehebung
+
+![Systemdiagnose mit Beispielwerten](../assets/vorschau_jpg/system.jpg){ width=55% }
 
 - **Systemdiagnose:** *Einstellungen → System · Version.* Rote Werte bei „Heap frei“ (unter 20 kB) oder „Loop-Zeit“ (über 500 ms) sowie 0 BLE-Pakete pro Minute deuten auf ein Problem hin. Bei einem Hänger nach dem Neustart diese Seite fotografieren.
 - **Logs:** Das ESPHome-Protokoll kommt über die USB-C-Buchse. Jede Minute erscheint eine Zeile mit dem Tag `diag` (freier Speicher), nach jedem Start der letzte Reset-Grund. Diese Zeilen bei Problemen mitschicken.
