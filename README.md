@@ -25,13 +25,13 @@ Die neue `demo.html` simuliert das 480 × 480-Display mit **anklickbaren Kacheln
 
 ## Das Display
 
-*Softwarevorschauen mit dem Wohnmobil-/Bluetooth-Logo. Startseite und Messwertseiten sind unverändert; die neuen Seiten aus 3.6.6/3.6.7 (Tankkalibrierung, Systemdiagnose, Warnschwellen) sind noch nicht abgebildet.*
+*Softwarevorschauen, aus der Firmware-Konfiguration nachgezeichnet. Messwerte und Geräteadressen sind Beispiele; auf dem Display wirken Schrift und Kanten leicht anders.*
 
 | Aktuelle Startseite | Hauptmenü |
 |:--:|:--:|
-| ![Sechs Kacheln, Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-startseite-6-kacheln.jpg) | ![Vier-Punkte-Menü, Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-hamburger-4-punkte.jpg) |
+| ![Sechs Kacheln mit Beispielwerten, Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-startseite-6-kacheln.jpg) | ![Vier-Punkte-Menü, Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-hamburger-4-punkte.jpg) |
 
-*Softwarevorschauen zeigen die aktuelle Gestaltung. Keine Fotos von exakt dieser Release-Firmware.*
+*Startseite: Stand 3.6.9, aus der Konfiguration nachgezeichnet. Hauptmenü: Softwarevorschau eines früheren Stands, Aufbau unverändert.*
 
 Mit allen vier Geräten zeigt die Startseite **sechs Kacheln**: Wasser, Batterie, Solar, Ladegerät, Innenklima und Außentemperatur. Bei weniger Geräten erscheinen nur die eingerichteten Kacheln, größer verteilt (siehe unten). Das **Hamburger-Menü gibt es nur auf der Startseite** und enthält genau vier Punkte: Verbrauch, Meldungen, Klimasensoren und Einstellungen. Auf Unterseiten führt links oben ein Zurück-Pfeil zur übergeordneten Seite. Es gibt dort keine untere Menü- oder Klimaleiste.
 
@@ -99,9 +99,15 @@ Tippen auf das Bluetooth-Symbol der Startseite öffnet eine BLE-Umgebungsliste. 
 
 Die Einstellungen führen zu Tankgröße, SuperSense-Diagnose, Victron-Geräten und Warnschwellen. Die Day/Night-Tasten ändern die Displayhelligkeit.
 
-![Einstellungen – Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-einstellungen.jpg)
+| Einstellungen | Bluetooth-Umgebung |
+|:--:|:--:|
+| ![Einstellungen – Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-einstellungen.jpg) | ![Bluetooth-Liste mit Shelly-Sensoren oben](assets/vorschau_jpg/ble_scan.jpg) |
 
-*Softwarevorschau eines früheren Stands. Seit 3.6.6 öffnet die Versionszeile die Systemdiagnose.*
+| Warnschwellen | Tank kalibrieren | System |
+|:--:|:--:|:--:|
+| ![Warnschwellen mit runden Tasten](assets/vorschau_jpg/settings_warn.jpg) | ![Tank kalibrieren](assets/vorschau_jpg/tank_kalibrieren.jpg) | ![Systemdiagnose](assets/vorschau_jpg/system.jpg) |
+
+*Stand 3.6.9, aus der Firmware-Konfiguration nachgezeichnet. Messwerte und MAC-Adressen sind erfunden. Die Versionszeile in den Einstellungen öffnet die Systemdiagnose.*
 
 
 ## Installation: in drei Schritten
