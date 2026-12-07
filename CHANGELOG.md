@@ -1,5 +1,11 @@
 # Camper Control – Änderungen
 
+## 3.6.8 – Weniger Stromverbrauch (2026-12-07)
+
+- Display dimmt nach 15 s ohne Berührung (vorher 30 s), Beleuchtung aus nach 45 s (vorher 90 s).
+- Dimmstufen unverändert: Wegen der Gammakorrektur (2,8) entsprechen 15 % / 12 % nur ca. 0,5 % / 0,3 % LED-Leistung; tiefer dimmen spart praktisch nichts.
+- Dokumentation: Helligkeit, Stromsparen und „kein WLAN“ in der Anleitung beschrieben; PDFs neu erzeugt.
+
 ## 3.6.7 – Warnschwellen-Seite neu gestaltet (2026-12-07)
 
 - Stepper je Schwelle: runde Tasten „–“ und „+“ (58 × 58 px) mit dem Wert groß in der Mitte; vorher standen vier kleine Tasten direkt aneinander.

@@ -1,4 +1,4 @@
-# Camper Control 3.6.7 – Interaktive Demo
+# Camper Control 3.6.8 – Interaktive Demo
 
 1. `demo.html` öffnen (lokal per Doppelklick oder nach Upload über GitHub Pages).
 2. Auf Startkacheln oder das Hamburger-Menü tippen, um die Seite zu wechseln.

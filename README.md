@@ -1,4 +1,4 @@
-# Camper Control 3.6.7
+# Camper Control 3.6.8
 
 [![Firmware-Build](https://github.com/huehnerfluesterer/camper-control/actions/workflows/firmware-build.yml/badge.svg)](https://github.com/huehnerfluesterer/camper-control/actions/workflows/firmware-build.yml)
 
@@ -8,13 +8,13 @@
 
 [**Einrichtungsassistent**](https://huehnerfluesterer.github.io/camper-control/einrichten.html) · [**Interaktive Display-Demo**](https://huehnerfluesterer.github.io/camper-control/demo.html) · [**Kurzanleitung (1 Seite)**](docs/KURZANLEITUNG.pdf) · [**Installationsanleitung (PDF)**](docs/ANLEITUNG.pdf) · [**Anleitung als Markdown**](docs/ANLEITUNG.md)
 
-> **Status:** Version **3.6.7**. Hauptkonfiguration und alle 16 Generatorvarianten bestehen `esphome config` (ESPHome 2026.11.2); der vollständige Build läuft ab jetzt automatisch über GitHub Actions (Abzeichen oben). **Benötigt ESPHome 2026.7.0 oder neuer.** Eine vollständige ESPHome-Kompilierung und ein systematischer Praxistest aller 16 Gerätevarianten sind noch **nicht** nachgewiesen. Die Versionsbezeichnung ist keine Zertifizierung der Hardwarekompatibilität.
+> **Status:** Version **3.6.8**. Hauptkonfiguration und alle 16 Generatorvarianten bestehen `esphome config` (ESPHome 2026.11.2); der vollständige Build läuft ab jetzt automatisch über GitHub Actions (Abzeichen oben). **Benötigt ESPHome 2026.7.0 oder neuer.** Eine vollständige ESPHome-Kompilierung und ein systematischer Praxistest aller 16 Gerätevarianten sind noch **nicht** nachgewiesen. Die Versionsbezeichnung ist keine Zertifizierung der Hardwarekompatibilität.
 
 ## Interaktive Browser-Demo ausprobieren
 
 ![Interaktive Browser-Demo mit verstellbaren Messwerten](assets/vorschau_jpg/camper-control-3.6.2-live-demo-browser.jpg)
 
-[**Camper Control 3.6.7 direkt im Browser testen**](https://huehnerfluesterer.github.io/camper-control/demo.html)
+[**Camper Control 3.6.8 direkt im Browser testen**](https://huehnerfluesterer.github.io/camper-control/demo.html)
 
 Die neue `demo.html` simuliert das 480 × 480-Display mit **anklickbaren Kacheln**, Hamburger-Menü, Zurück-Pfeilen und allen 16 Seiten. Rechts kannst du Wasserstand, Batterieladung, Solar-/Ladeleistung, Temperaturen, Luftfeuchtigkeit und Wasserverbrauch ändern. Die Testszenarien **Normal**, **Wasser kritisch**, **Batterie niedrig**, **Sensoren fehlen** und **Alles voll** zeigen Warnungen und Werte in Echtzeit. Auch die Bluetooth-Umgebungsliste, die Shelly-Zuordnung und Warnschwellen sind als Simulation bedienbar.
 
@@ -123,7 +123,7 @@ Details mit Fehlersuche: [**Installationsanleitung**](docs/ANLEITUNG.md) oder [*
 ├── index.html               # GitHub-Pages-Startseite
 ├── demo.html                # Bebilderte Funktionsübersicht
 ├── firmware/
-│   ├── camper-control.yaml  # Vollausstattung, aktuelle Version 3.6.7
+│   ├── camper-control.yaml  # Vollausstattung, aktuelle Version 3.6.8
 │   ├── secrets.example.yaml # Platzhalter, niemals echte Schlüssel hochladen
 │   └── *.png                # PNGs, direkt neben der YAML erforderlich
 ├── assets/
@@ -146,9 +146,13 @@ Details mit Fehlersuche: [**Installationsanleitung**](docs/ANLEITUNG.md) oder [*
 
 ## Version
 
-**Camper Control 3.6.7** · 7. Dezember 2026 · [Änderungsübersicht](CHANGELOG.md)
+**Camper Control 3.6.8** · 7. Dezember 2026 · [Änderungsübersicht](CHANGELOG.md)
 
 
+
+## Neu in Version 3.6.8
+
+- **Weniger Stromverbrauch:** Das Display dimmt nach **15 s** ohne Berührung (vorher 30 s) und schaltet die Beleuchtung nach **45 s** aus (vorher 90 s). Ein Tippen weckt es wie gewohnt. WLAN ist in dieser Konfiguration grundsätzlich nicht aktiv.
 
 ## Neu in Version 3.6.7
 

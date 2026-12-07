@@ -1,6 +1,6 @@
-# Camper Control 3.6.7 – Installations- und Bedienungsanleitung
+# Camper Control 3.6.8 – Installations- und Bedienungsanleitung
 
-**Geltungsbereich:** GUITION-4848S040, ESP32-S3, 480 × 480 Pixel. Stand: Version 3.6.7, 7. Dezember 2026. Benötigt **ESPHome 2026.7.0 oder neuer**. Hauptkonfiguration und alle 16 Gerätevarianten werden automatisch über GitHub Actions kompiliert; ein Praxistest aller Gerätekombinationen auf echter Hardware steht noch aus.
+**Geltungsbereich:** GUITION-4848S040, ESP32-S3, 480 × 480 Pixel. Stand: Version 3.6.8, 7. Dezember 2026. Benötigt **ESPHome 2026.7.0 oder neuer**. Hauptkonfiguration und alle 16 Gerätevarianten werden automatisch über GitHub Actions kompiliert; ein Praxistest aller Gerätekombinationen auf echter Hardware steht noch aus.
 
 ![Camper Control – aktuelles Logo](../assets/branding/camper-control-logo-pdf.jpg){ width=94% }
 
@@ -16,8 +16,9 @@
 - Optional: ein oder zwei Shelly BLU H&T für Innen- und Außentemperatur und Innenluftfeuchtigkeit; unverschlüsselte BTHome-v2-Werbesignale sind erforderlich.
 - Internetzugang auf dem Build-Computer beim ersten Kompilieren (Victron-Komponente aus diesem Repository und Schriftarten).
 
-## Neu in den Versionen 3.6.5 bis 3.6.7
+## Neu in den Versionen 3.6.5 bis 3.6.8
 
+- **3.6.8:** Stromsparen: Dimmen nach 15 s, Beleuchtung aus nach 45 s ohne Berührung.
 - **3.6.7:** Seite *Warnschwellen* neu gestaltet: runde „–“/„+“-Tasten, Wert in der Mitte, sofortige Anzeige, Gedrückthalten zählt weiter.
 - **3.6.6:** Tankkalibrierung am Display, Systemdiagnose-Seite, Frost- und Shelly-Batteriewarnung, automatischer Build über GitHub Actions, korrigierte Victron-Komponente.
 - **3.6.5:** Bluetooth-Korrekturen (sichere Geräteauswahl, Shelly-Erkennung, robustere Auswertung), Logs über die USB-C-Buchse, neues Bildformat für ESPHome ab 2026.7.
@@ -65,6 +66,8 @@ Die Ladegeräteseite zeigt DC-Ladeleistung (W), Ladespannung (V), Ladestrom (A) 
 ![Einstellungen](../assets/vorschau_jpg/einstellungen.jpg){ width=62% }
 
 Die Einstellungsseite enthält **System · Version** (öffnet die Systemdiagnose), **Tankgröße**, **SuperSense Diagnose** (mit Tankkalibrierung), **Victron Geräte** und **Warnschwellen** sowie die Tasten **Tag** und **Nacht**.
+
+**Helligkeit und Stromsparen:** Aktiv leuchtet das Display mit 80 % (Tag) bzw. 30 % (Nacht). Nach **15 Sekunden** ohne Berührung wird es stark gedimmt, nach **45 Sekunden** schaltet sich die Beleuchtung ganz ab. Messwerte, Warnungen und Verbrauchshistorie laufen im Hintergrund weiter. Ein Tippen weckt das Display wieder. WLAN ist in dieser Konfiguration nicht aktiv, der Funkteil arbeitet nur für Bluetooth.
 
 ## Browser-Demo ohne Hardware ausprobieren
 
