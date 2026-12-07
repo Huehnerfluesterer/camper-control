@@ -1,6 +1,6 @@
-# Camper Control 3.6.8 – Installations- und Bedienungsanleitung
+# Camper Control 3.6.9 – Installations- und Bedienungsanleitung
 
-**Geltungsbereich:** GUITION-4848S040, ESP32-S3, 480 × 480 Pixel. Stand: Version 3.6.8, 7. Dezember 2026. Benötigt **ESPHome 2026.7.0 oder neuer**. Hauptkonfiguration und alle 16 Gerätevarianten werden automatisch über GitHub Actions kompiliert; ein Praxistest aller Gerätekombinationen auf echter Hardware steht noch aus.
+**Geltungsbereich:** GUITION-4848S040, ESP32-S3, 480 × 480 Pixel. Stand: Version 3.6.9, 7. Dezember 2026. Benötigt **ESPHome 2026.7.0 oder neuer**. Hauptkonfiguration und alle 16 Gerätevarianten werden automatisch über GitHub Actions kompiliert; ein Praxistest aller Gerätekombinationen auf echter Hardware steht noch aus.
 
 ![Camper Control – aktuelles Logo](../assets/branding/camper-control-logo-pdf.jpg){ width=94% }
 
@@ -16,8 +16,9 @@
 - Optional: ein oder zwei Shelly BLU H&T für Innen- und Außentemperatur und Innenluftfeuchtigkeit; unverschlüsselte BTHome-v2-Werbesignale sind erforderlich.
 - Internetzugang auf dem Build-Computer beim ersten Kompilieren (Victron-Komponente aus diesem Repository und Schriftarten).
 
-## Neu in den Versionen 3.6.5 bis 3.6.8
+## Neu in den Versionen 3.6.5 bis 3.6.9
 
+- **3.6.9:** Die Startseite zeigt nur Kacheln für ausgewählte Geräte (plus Innen und Außen) und verteilt sie größer.
 - **3.6.8:** Stromsparen: Dimmen nach 15 s, Beleuchtung aus nach 45 s ohne Berührung.
 - **3.6.7:** Seite *Warnschwellen* neu gestaltet: runde „–“/„+“-Tasten, Wert in der Mitte, sofortige Anzeige, Gedrückthalten zählt weiter.
 - **3.6.6:** Tankkalibrierung am Display, Systemdiagnose-Seite, Frost- und Shelly-Batteriewarnung, automatischer Build über GitHub Actions, korrigierte Victron-Komponente.
@@ -33,7 +34,11 @@ Die Bilder in diesem Kapitel sind Softwarevorschauen früherer Versionen. Starts
 
 ![Startseite](../assets/vorschau_jpg/startseite-6-kacheln.jpg){ width=70% }
 
-Die Startseite zeigt die sechs Kacheln **Wasser**, **Batterie**, **Solar**, **Ladegerät**, **Innen** und **Außen**. Durch Antippen öffnet sich die jeweilige Detailseite beziehungsweise die Klimasensor-Einrichtung. Nicht konfigurierte oder nicht erreichbare Sensoren erscheinen als `--`.
+Mit allen vier Geräten zeigt die Startseite sechs Kacheln: **Wasser**, **Batterie**, **Solar**, **Ladegerät**, **Innen** und **Außen**. Wurden im Generator weniger Geräte gewählt, erscheinen nur deren Kacheln sowie Innen und Außen; sie werden größer verteilt, bei ungerader Anzahl ist die letzte Kachel breit.
+
+![Startseite für alle 16 Gerätekombinationen (nachgezeichnet)](../assets/vorschau/startseite-alle-16-varianten.png){ width=100% }
+
+Die Übersicht ist aus der Konfiguration nachgezeichnet und zeigt Beispielwerte. Durch Antippen öffnet sich die jeweilige Detailseite beziehungsweise die Klimasensor-Einrichtung. Nicht konfigurierte oder nicht erreichbare Sensoren erscheinen als `--`.
 
 Oben links befindet sich **nur auf der Startseite** das Hamburger-Menü. Es enthält **Verbrauch**, **Meldungen**, **Klimasensoren** und **Einstellungen**. Das Bluetooth-Symbol oben rechts öffnet die BLE-Geräteliste. Auf den Unterseiten führt der Zurück-Pfeil zur übergeordneten Ansicht.
 
@@ -71,12 +76,12 @@ Die Einstellungsseite enthält **System · Version** (öffnet die Systemdiagnose
 
 ## Browser-Demo ohne Hardware ausprobieren
 
-Öffne im Browser [`demo.html`](../demo.html) oder über GitHub Pages die **interaktive Display-Demo**. Du kannst die sechs Startkacheln, die vier Hamburger-Einträge und die Unterseiten ausprobieren. Rechts befinden sich Schieberegler für simulierte Wasser-, Strom-, Solar- und Klimawerte sowie verschiedene Warnszenarien. Es werden **keine echten Bluetooth-Geräte** verwendet; das Ergebnis ist kein Test der ESPHome-Firmware. Die neuen Seiten aus 3.6.6/3.6.7 (Tankkalibrierung, Systemdiagnose, neue Warnschwellen) sind in der Demo noch nicht enthalten.
+Öffne im Browser [`demo.html`](../demo.html) oder über GitHub Pages die **interaktive Display-Demo**. Du kannst die Startkacheln, die vier Hamburger-Einträge und die Unterseiten ausprobieren. Rechts befinden sich Schieberegler für simulierte Wasser-, Strom-, Solar- und Klimawerte sowie verschiedene Warnszenarien. Es werden **keine echten Bluetooth-Geräte** verwendet; das Ergebnis ist kein Test der ESPHome-Firmware. Die neuen Seiten aus 3.6.6/3.6.7 (Tankkalibrierung, Systemdiagnose, neue Warnschwellen) sind in der Demo noch nicht enthalten.
 
 ## 3. Generator verwenden
 
 1. `einrichten.html` auf der GitHub-Pages-Seite öffnen. Du kannst die HTML-Datei auch lokal im Browser öffnen.
-2. SuperSense, SmartShunt, SmartSolar MPPT und/oder IP22 auswählen. Ohne diese Geräte erhältst du die BLE-/Shelly-Basis. Die sechs Startkacheln bleiben erhalten.
+2. SuperSense, SmartShunt, SmartSolar MPPT und/oder IP22 auswählen. Ohne diese Geräte erhältst du die BLE-/Shelly-Basis. Die Startseite zeigt nur die ausgewählten Geräte sowie Innen und Außen.
 3. Den Namen des ESPHome-Geräts eintragen, beispielsweise `camper-control`.
 4. Für ausgewählte Geräte die **Bluetooth-MAC** eintragen. Victron benötigt außerdem den korrekten **32-stelligen BLE-Bindkey** aus der Victron-App, nicht den WLAN-Schlüssel.
 5. Falls gewünscht, kurze Überschriften der vier Hauptkacheln vergeben. Diese ändern den Titel auf der Startseite, nicht die Protokoll-Unterstützung.
@@ -90,7 +95,7 @@ Die Einstellungsseite enthält **System · Version** (öffnet die Systemdiagnose
 1. ZIP entpacken und alle Dateien in denselben ESPHome-Konfigurationsordner kopieren.
 2. Kontrollieren, dass die YAML auf die PNG-Dateien im selben Ordner verweist und die benötigten Schlüssel in `secrets.yaml` stehen.
 3. In ESPHome die `camper-control.yaml` prüfen und per **USB** installieren. Die Konfiguration enthält kein WLAN/API/OTA. Die Warnung zu GPIO19/GPIO20 und USB-Serial-JTAG ist bei diesem Board erwartbar und kann ignoriert werden.
-4. Nach dem Neustart die sechs Startkacheln kontrollieren. Fehlende Geräte zeigen `--`, verhindern aber den Start nicht.
+4. Nach dem Neustart die Startkacheln kontrollieren. Ausgewählte Geräte ohne Empfang zeigen `--`, verhindern aber den Start nicht.
 5. Unter **Einstellungen → Tankgröße** das tatsächliche Tankvolumen festlegen.
 6. Unter **Einstellungen → SuperSense Diagnose → Tank kalibrieren** den Wasserstand auf den eingebauten Tank abstimmen (siehe Kapitel 5).
 7. Unter **Einstellungen → Victron Geräte** kontrollieren, welche Geräte tatsächlich gültige Daten liefern.
@@ -122,7 +127,7 @@ Die Bluetooth-Liste arbeitet ausschließlich mit **passivem** Scan. Geräte, die
 
 | Seite | Messwerte / Funktion | Besonderheit |
 |---|---|---|
-| Startseite | Wasser, Batterie, Solar, Ladegerät, Innen, Außen | Sechs gleich große Kacheln |
+| Startseite | Ausgewählte Geräte sowie Innen und Außen | Kachelgröße passt sich der Anzahl an |
 | Frischwasser | Prozent, Liter, Tankgrafik, Tankgröße, Verbrauch, Restreichweite | Zwei-Punkt-Kalibrierung |
 | Batterie | SOC %, Spannung V, Strom A, verbrauchte Ah | Ah-Zähler des SmartShunt, nicht 24-h-Verbrauch |
 | Solar | PV-Leistung W, Ladestrom A, Batteriespannung V, Tagesertrag kWh, Status | Tagesertrag direkt aus SmartSolar |
