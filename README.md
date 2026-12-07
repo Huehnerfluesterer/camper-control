@@ -4,8 +4,6 @@
 
 ![Camper Control – Logo mit Wohnmobil, Wasser, Batterie, Ladegerät und Bluetooth](assets/branding/camper-control-logo-2026-12-04.png)
 
-**Aktuelle Veröffentlichung ohne BETA-Kennzeichnung** · ESPHome-Dashboard für das GUITION-4848S040 (ESP32-S3, 480 × 480 Pixel)
-
 [**Einrichtungsassistent**](https://huehnerfluesterer.github.io/camper-control/einrichten.html) · [**Interaktive Display-Demo**](https://huehnerfluesterer.github.io/camper-control/demo.html) · [**Kurzanleitung (1 Seite)**](docs/KURZANLEITUNG.pdf) · [**Installationsanleitung (PDF)**](docs/ANLEITUNG.pdf) · [**Anleitung als Markdown**](docs/ANLEITUNG.md)
 
 > **Status:** Version **3.6.9**. Hauptkonfiguration und alle 16 Generatorvarianten bestehen `esphome config` (ESPHome 2026.11.2); der vollständige Build läuft ab jetzt automatisch über GitHub Actions (Abzeichen oben). **Benötigt ESPHome 2026.7.0 oder neuer.** Eine vollständige ESPHome-Kompilierung und ein systematischer Praxistest aller 16 Gerätevarianten sind noch **nicht** nachgewiesen. Die Versionsbezeichnung ist keine Zertifizierung der Hardwarekompatibilität.
