@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - "firmware/**"
+      - "components/**"
       - "generator/**"
       - "einrichten.html"
       - "tools/**"
@@ -13,6 +14,7 @@ on:
   pull_request:
     paths:
       - "firmware/**"
+      - "components/**"
       - "generator/**"
       - "einrichten.html"
       - "tools/**"
@@ -84,3 +86,4 @@ jobs:
       - name: Kompilieren
         if: ${{ github.event.inputs.nur_hauptkonfiguration != 'true' || matrix.variant == 'main' }}
         run: esphome compile "build/variant-${{ matrix.variant }}/camper-control.yaml"
+
