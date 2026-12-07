@@ -1,4 +1,4 @@
-# Camper Control 3.6.6 – Tankkalibrierung, Systemdiagnose, Frost-/Batteriewarnung (Hardwaretest ausstehend)
+# Camper Control 3.6.7 – neue Warnschwellen-Seite; 3.6.6: Tankkalibrierung, Systemdiagnose, Frost-/Batteriewarnung (Hardwaretest ausstehend)
 # 3.6.5: BLE-Korrekturen (sichere Geraetewahl, BTHome-Erkennung, UART0-Log)
 # Benoetigt ESPHome 2026.7.0 oder neuer (neues image-Format).
 # Camper Control V3.6: Hamburger-Hauptmenü, dauerhafte Shelly-BLU-H&T-Klimaleiste und Gerätezuordnung.
@@ -801,6 +801,27 @@ light:
   restore_mode: ALWAYS_ON
   default_transition_length: 0.3s
 script:
+- id: warn_labels_refresh
+  # 3.6.7: Warnschwellen sofort nach Tastendruck anzeigen.
+  mode: queued
+  max_runs: 3
+  then:
+  - lvgl.label.update:
+      id: set_water_yellow_label
+      text: !lambda |-
+        char b[20]; snprintf(b, sizeof(b), "%d L", id(warn_water_yellow)); return std::string(b);
+  - lvgl.label.update:
+      id: set_water_red_label
+      text: !lambda |-
+        char b[20]; snprintf(b, sizeof(b), "%d L", id(warn_water_red)); return std::string(b);
+  - lvgl.label.update:
+      id: set_battery_yellow_label
+      text: !lambda |-
+        char b[20]; snprintf(b, sizeof(b), "%d %%", id(warn_battery_yellow)); return std::string(b);
+  - lvgl.label.update:
+      id: set_battery_red_label
+      text: !lambda |-
+        char b[20]; snprintf(b, sizeof(b), "%d %%", id(warn_battery_red)); return std::string(b);
 - id: tank_calib_refresh
   # 3.6.6: Anzeige der Tankkalibrierung aktualisieren.
   mode: single
@@ -2888,7 +2909,7 @@ lvgl:
             x: 200
             y: 12
             width: 230
-            text: "3.6.6"
+            text: "3.6.7"
             text_font: camper_font_16
             text_color: 16777215
         - label:
@@ -3056,7 +3077,7 @@ lvgl:
             x: 55
             y: 11
             width: 280
-            text: System · Version 3.6.6
+            text: System · Version 3.6.7
             text_font: camper_font_18
             text_color: 15398399
         - image:
@@ -3218,6 +3239,8 @@ lvgl:
 
   - id: settings_warn_page
     bg_color: 726306
+    on_load:
+    - script.execute: warn_labels_refresh
     widgets:
     - button:
         x: 9
@@ -3241,174 +3264,376 @@ lvgl:
         text: WARNSCHWELLEN
         text_font: camper_font_20
         text_color: 16777215
-    - button:
+    - obj:
         x: 16
-        y: 66
+        y: 64
         width: 448
-        height: 145
+        height: 196
         bg_color: 1517368
         border_width: 1
         border_color: 3494763
         radius: 16
         pad_all: 0
         shadow_width: 0
+        scrollbar_mode: "OFF"
         widgets:
         - label:
-            x: 18
+            x: 20
             y: 14
             text: FRISCHWASSER
             text_font: camper_font_20
-            text_color: 5758975
+            text_color: 0x57E0FF
+        - obj:
+            x: 20
+            y: 76
+            width: 12
+            height: 12
+            radius: 6
+            bg_color: 0xFFE066
+            border_width: 0
         - label:
-            x: 18
-            y: 55
+            x: 42
+            y: 70
             text: Gelb bis
             text_font: camper_font_18
-            text_color: 16777215
-        - label:
-            id: set_water_yellow_label
-            x: 160
-            y: 55
-            text: "20 L"
-            text_font: camper_font_20
-            text_color: 0xFFE066
+            text_color: 0xFFFFFF
         - button:
-            x: 307
-            y: 43
-            width: 56
-            height: 42
-            text: "-"
-            text_font: camper_font_24
+            x: 222
+            y: 52
+            width: 58
+            height: 58
+            radius: 29
+            bg_color: 0x102D4C
+            border_color: 0x31CBE0
+            border_width: 2
+            shadow_width: 0
+            pad_all: 0
+            pressed:
+              bg_color: 0x1F7FB5
+              border_color: 0x9BEFFF
+            widgets:
+            - label:
+                align: CENTER
+                text: "–"
+                text_font: camper_font_32
+                text_color: 0xFFFFFF
             on_click:
             - lambda: |-
                 id(warn_water_yellow) = std::max(id(warn_water_red) + 1, id(warn_water_yellow) - 1);
-        - button:
-            x: 377
-            y: 43
-            width: 56
-            height: 42
-            text: "+"
+            - script.execute: warn_labels_refresh
+            on_long_press_repeat:
+            - lambda: |-
+                id(warn_water_yellow) = std::max(id(warn_water_red) + 1, id(warn_water_yellow) - 1);
+            - script.execute: warn_labels_refresh
+        - label:
+            id: set_water_yellow_label
+            x: 284
+            y: 66
+            width: 82
+            text: "20 L"
+            text_align: CENTER
             text_font: camper_font_24
+            text_color: 0xFFE066
+        - button:
+            x: 370
+            y: 52
+            width: 58
+            height: 58
+            radius: 29
+            bg_color: 0x102D4C
+            border_color: 0x31CBE0
+            border_width: 2
+            shadow_width: 0
+            pad_all: 0
+            pressed:
+              bg_color: 0x1F7FB5
+              border_color: 0x9BEFFF
+            widgets:
+            - label:
+                align: CENTER
+                text: "+"
+                text_font: camper_font_32
+                text_color: 0xFFFFFF
             on_click:
             - lambda: |-
                 id(warn_water_yellow) = std::min(300, id(warn_water_yellow) + 1);
+            - script.execute: warn_labels_refresh
+            on_long_press_repeat:
+            - lambda: |-
+                id(warn_water_yellow) = std::min(300, id(warn_water_yellow) + 1);
+            - script.execute: warn_labels_refresh
+        - obj:
+            x: 20
+            y: 116
+            width: 408
+            height: 1
+            bg_color: 3494763
+            border_width: 0
+            radius: 0
+        - obj:
+            x: 20
+            y: 146
+            width: 12
+            height: 12
+            radius: 6
+            bg_color: 0xFF656D
+            border_width: 0
         - label:
-            x: 18
-            y: 98
+            x: 42
+            y: 140
             text: Rot bis
             text_font: camper_font_18
-            text_color: 16777215
-        - label:
-            id: set_water_red_label
-            x: 160
-            y: 98
-            text: "10 L"
-            text_font: camper_font_20
-            text_color: 0xFF656D
+            text_color: 0xFFFFFF
         - button:
-            x: 307
-            y: 86
-            width: 56
-            height: 42
-            text: "-"
-            text_font: camper_font_24
+            x: 222
+            y: 122
+            width: 58
+            height: 58
+            radius: 29
+            bg_color: 0x102D4C
+            border_color: 0x31CBE0
+            border_width: 2
+            shadow_width: 0
+            pad_all: 0
+            pressed:
+              bg_color: 0x1F7FB5
+              border_color: 0x9BEFFF
+            widgets:
+            - label:
+                align: CENTER
+                text: "–"
+                text_font: camper_font_32
+                text_color: 0xFFFFFF
             on_click:
             - lambda: |-
                 id(warn_water_red) = std::max(0, id(warn_water_red) - 1);
-        - button:
-            x: 377
-            y: 86
-            width: 56
-            height: 42
-            text: "+"
+            - script.execute: warn_labels_refresh
+            on_long_press_repeat:
+            - lambda: |-
+                id(warn_water_red) = std::max(0, id(warn_water_red) - 1);
+            - script.execute: warn_labels_refresh
+        - label:
+            id: set_water_red_label
+            x: 284
+            y: 136
+            width: 82
+            text: "10 L"
+            text_align: CENTER
             text_font: camper_font_24
+            text_color: 0xFF656D
+        - button:
+            x: 370
+            y: 122
+            width: 58
+            height: 58
+            radius: 29
+            bg_color: 0x102D4C
+            border_color: 0x31CBE0
+            border_width: 2
+            shadow_width: 0
+            pad_all: 0
+            pressed:
+              bg_color: 0x1F7FB5
+              border_color: 0x9BEFFF
+            widgets:
+            - label:
+                align: CENTER
+                text: "+"
+                text_font: camper_font_32
+                text_color: 0xFFFFFF
             on_click:
             - lambda: |-
                 id(warn_water_red) = std::min(id(warn_water_yellow) - 1, id(warn_water_red) + 1);
-    - button:
+            - script.execute: warn_labels_refresh
+            on_long_press_repeat:
+            - lambda: |-
+                id(warn_water_red) = std::min(id(warn_water_yellow) - 1, id(warn_water_red) + 1);
+            - script.execute: warn_labels_refresh
+    - obj:
         x: 16
-        y: 220
+        y: 270
         width: 448
-        height: 145
+        height: 196
         bg_color: 1517368
         border_width: 1
         border_color: 3494763
         radius: 16
         pad_all: 0
         shadow_width: 0
+        scrollbar_mode: "OFF"
         widgets:
         - label:
-            x: 18
+            x: 20
             y: 14
             text: BATTERIE
             text_font: camper_font_20
             text_color: 0x65DCA1
+        - obj:
+            x: 20
+            y: 76
+            width: 12
+            height: 12
+            radius: 6
+            bg_color: 0xFFE066
+            border_width: 0
         - label:
-            x: 18
-            y: 55
+            x: 42
+            y: 70
             text: Gelb ab
             text_font: camper_font_18
-            text_color: 16777215
-        - label:
-            id: set_battery_yellow_label
-            x: 160
-            y: 55
-            text: "30 %"
-            text_font: camper_font_20
-            text_color: 0xFFE066
+            text_color: 0xFFFFFF
         - button:
-            x: 307
-            y: 43
-            width: 56
-            height: 42
-            text: "-"
-            text_font: camper_font_24
+            x: 222
+            y: 52
+            width: 58
+            height: 58
+            radius: 29
+            bg_color: 0x102D4C
+            border_color: 0x31CBE0
+            border_width: 2
+            shadow_width: 0
+            pad_all: 0
+            pressed:
+              bg_color: 0x1F7FB5
+              border_color: 0x9BEFFF
+            widgets:
+            - label:
+                align: CENTER
+                text: "–"
+                text_font: camper_font_32
+                text_color: 0xFFFFFF
             on_click:
             - lambda: |-
                 id(warn_battery_yellow) = std::max(id(warn_battery_red) + 1, id(warn_battery_yellow) - 1);
-        - button:
-            x: 377
-            y: 43
-            width: 56
-            height: 42
-            text: "+"
+            - script.execute: warn_labels_refresh
+            on_long_press_repeat:
+            - lambda: |-
+                id(warn_battery_yellow) = std::max(id(warn_battery_red) + 1, id(warn_battery_yellow) - 1);
+            - script.execute: warn_labels_refresh
+        - label:
+            id: set_battery_yellow_label
+            x: 284
+            y: 66
+            width: 82
+            text: "30 %"
+            text_align: CENTER
             text_font: camper_font_24
+            text_color: 0xFFE066
+        - button:
+            x: 370
+            y: 52
+            width: 58
+            height: 58
+            radius: 29
+            bg_color: 0x102D4C
+            border_color: 0x31CBE0
+            border_width: 2
+            shadow_width: 0
+            pad_all: 0
+            pressed:
+              bg_color: 0x1F7FB5
+              border_color: 0x9BEFFF
+            widgets:
+            - label:
+                align: CENTER
+                text: "+"
+                text_font: camper_font_32
+                text_color: 0xFFFFFF
             on_click:
             - lambda: |-
                 id(warn_battery_yellow) = std::min(100, id(warn_battery_yellow) + 1);
+            - script.execute: warn_labels_refresh
+            on_long_press_repeat:
+            - lambda: |-
+                id(warn_battery_yellow) = std::min(100, id(warn_battery_yellow) + 1);
+            - script.execute: warn_labels_refresh
+        - obj:
+            x: 20
+            y: 116
+            width: 408
+            height: 1
+            bg_color: 3494763
+            border_width: 0
+            radius: 0
+        - obj:
+            x: 20
+            y: 146
+            width: 12
+            height: 12
+            radius: 6
+            bg_color: 0xFF656D
+            border_width: 0
         - label:
-            x: 18
-            y: 98
+            x: 42
+            y: 140
             text: Rot ab
             text_font: camper_font_18
-            text_color: 16777215
-        - label:
-            id: set_battery_red_label
-            x: 160
-            y: 98
-            text: "15 %"
-            text_font: camper_font_20
-            text_color: 0xFF656D
+            text_color: 0xFFFFFF
         - button:
-            x: 307
-            y: 86
-            width: 56
-            height: 42
-            text: "-"
-            text_font: camper_font_24
+            x: 222
+            y: 122
+            width: 58
+            height: 58
+            radius: 29
+            bg_color: 0x102D4C
+            border_color: 0x31CBE0
+            border_width: 2
+            shadow_width: 0
+            pad_all: 0
+            pressed:
+              bg_color: 0x1F7FB5
+              border_color: 0x9BEFFF
+            widgets:
+            - label:
+                align: CENTER
+                text: "–"
+                text_font: camper_font_32
+                text_color: 0xFFFFFF
             on_click:
             - lambda: |-
                 id(warn_battery_red) = std::max(0, id(warn_battery_red) - 1);
-        - button:
-            x: 377
-            y: 86
-            width: 56
-            height: 42
-            text: "+"
+            - script.execute: warn_labels_refresh
+            on_long_press_repeat:
+            - lambda: |-
+                id(warn_battery_red) = std::max(0, id(warn_battery_red) - 1);
+            - script.execute: warn_labels_refresh
+        - label:
+            id: set_battery_red_label
+            x: 284
+            y: 136
+            width: 82
+            text: "15 %"
+            text_align: CENTER
             text_font: camper_font_24
+            text_color: 0xFF656D
+        - button:
+            x: 370
+            y: 122
+            width: 58
+            height: 58
+            radius: 29
+            bg_color: 0x102D4C
+            border_color: 0x31CBE0
+            border_width: 2
+            shadow_width: 0
+            pad_all: 0
+            pressed:
+              bg_color: 0x1F7FB5
+              border_color: 0x9BEFFF
+            widgets:
+            - label:
+                align: CENTER
+                text: "+"
+                text_font: camper_font_32
+                text_color: 0xFFFFFF
             on_click:
             - lambda: |-
                 id(warn_battery_red) = std::min(id(warn_battery_yellow) - 1, id(warn_battery_red) + 1);
+            - script.execute: warn_labels_refresh
+            on_long_press_repeat:
+            - lambda: |-
+                id(warn_battery_red) = std::min(id(warn_battery_yellow) - 1, id(warn_battery_red) + 1);
+            - script.execute: warn_labels_refresh
 
   - id: devices_page
     bg_color: 726306

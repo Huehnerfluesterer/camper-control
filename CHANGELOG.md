@@ -1,5 +1,13 @@
 # Camper Control – Änderungen
 
+## 3.6.7 – Warnschwellen-Seite neu gestaltet (2026-12-07)
+
+- Stepper je Schwelle: runde Tasten „–“ und „+“ (58 × 58 px) mit dem Wert groß in der Mitte; vorher standen vier kleine Tasten direkt aneinander.
+- Farbiger Punkt vor „Gelb“ und „Rot“, Trennlinie zwischen den Zeilen, Karten nutzen die volle Bildschirmhöhe.
+- Tasten leuchten beim Drücken auf; Gedrückthalten zählt fortlaufend weiter.
+- Werte werden sofort nach dem Tippen angezeigt (vorher bis zu 2 s Verzögerung).
+- Logik und gespeicherte Werte unverändert.
+
 ## 3.6.6 – Kalibrierung, Diagnose, Warnungen, automatischer Build (2026-12-07)
 
 - **Tankkalibrierung am Display** (neue Seite über *SuperSense Diagnose*): Leer- und Vollwert per 2-Sekunden-Druck übernehmen, dauerhaft gespeichert, mit Plausibilitätsprüfung (aktueller Messwert, mindestens 100 Rohwert-Einheiten Abstand). Wasserstand und Verbrauch rechnen jetzt mit Zwei-Punkt-Kalibrierung. Der Vollwert war vorher fest 2500 und ging nicht in den Flash.

@@ -1,4 +1,4 @@
-# Camper Control 3.6.6 – Installations- und Bedienungsanleitung
+# Camper Control 3.6.7 – Installations- und Bedienungsanleitung
 
 **Geltungsbereich:** GUITION-4848S040, ESP32-S3, 480 × 480 Pixel. Veröffentlichungsstand: 7. Dezember 2026. Aktuelle Versionsbezeichnung ohne BETA. Der vollständige ESPHome-Firmware-Build und die Funktion aller Gerätevarianten sind noch nicht abschließend verifiziert.
 
