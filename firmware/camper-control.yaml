@@ -1,4 +1,4 @@
-# Camper Control 3.6.8 – frueheres Dimmen/Abschalten; 3.6.7: neue Warnschwellen-Seite; 3.6.6: Tankkalibrierung, Systemdiagnose, Frost-/Batteriewarnung (Hardwaretest ausstehend)
+# Camper Control 3.6.9 – Startseite passt sich der Geraeteauswahl an; 3.6.8: frueheres Dimmen/Abschalten; 3.6.7: neue Warnschwellen-Seite; 3.6.6: Tankkalibrierung, Systemdiagnose, Frost-/Batteriewarnung (Hardwaretest ausstehend)
 # 3.6.5: BLE-Korrekturen (sichere Geraetewahl, BTHome-Erkennung, UART0-Log)
 # Benoetigt ESPHome 2026.7.0 oder neuer (neues image-Format).
 # Camper Control V3.6: Hamburger-Hauptmenü, dauerhafte Shelly-BLU-H&T-Klimaleiste und Gerätezuordnung.
@@ -2912,7 +2912,7 @@ lvgl:
             x: 200
             y: 12
             width: 230
-            text: "3.6.8"
+            text: "3.6.9"
             text_font: camper_font_16
             text_color: 16777215
         - label:
@@ -3080,7 +3080,7 @@ lvgl:
             x: 55
             y: 11
             width: 280
-            text: System · Version 3.6.8
+            text: System · Version 3.6.9
             text_font: camper_font_18
             text_color: 15398399
         - image:

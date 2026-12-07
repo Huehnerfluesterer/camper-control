@@ -1,0 +1,10 @@
+# Persönliche Daten auf keinen Fall veröffentlichen
+secrets.yaml
+**/secrets.yaml
+*.bin
+*.elf
+*.map
+.esphome/
+__pycache__/
+.DS_Store
+build/
