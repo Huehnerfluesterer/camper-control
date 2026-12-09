@@ -86,8 +86,9 @@ Die Einstellungsseite enthält **System · Version** (öffnet die Systemdiagnose
 3. Den Namen des ESPHome-Geräts eintragen, beispielsweise `camper-control`.
 4. Für ausgewählte Geräte die **Bluetooth-MAC** eintragen. Victron benötigt außerdem den korrekten **32-stelligen BLE-Bindkey** aus der Victron-App, nicht den WLAN-Schlüssel.
 5. Falls gewünscht, kurze Überschriften der vier Hauptkacheln vergeben. Diese ändern den Titel auf der Startseite, nicht die Protokoll-Unterstützung.
-6. **Vollständiges ESPHome-ZIP** herunterladen. Es enthält `camper-control.yaml`, die persönliche `secrets.yaml`, eine Kurzanleitung und alle benötigten PNGs.
-7. Für spätere Updates bei gleicher Gerätekombination **Nur YAML für Update** verwenden. Dabei denselben Gerätenamen und dieselben Kachelnamen eintragen; die bestehende `secrets.yaml` und die PNGs bleiben unverändert.
+6. Optional unter **Eigenes Logo** eine Bilddatei wählen (PNG, JPG, SVG oder WebP). Der Assistent passt sie ohne Verzerrung auf 220 × 52 Pixel (Startseite) und 166 × 40 Pixel (Unterseiten) an und zeigt eine Vorschau auf dunklem Grund. Bei Logos auf weißem Grund **Weißen Hintergrund entfernen** anhaken. Am besten wirken breite Logos mit transparentem Hintergrund und hellen Farben. Das Bild wird nur im Browser verarbeitet und nicht hochgeladen.
+7. **Vollständiges ESPHome-ZIP** herunterladen. Es enthält `camper-control.yaml`, die persönliche `secrets.yaml`, eine Kurzanleitung und alle benötigten PNGs.
+8. Für spätere Updates bei gleicher Gerätekombination **Nur YAML für Update** verwenden. Dabei denselben Gerätenamen und dieselben Kachelnamen eintragen; die bestehende `secrets.yaml` und die PNGs bleiben unverändert. Ist ein eigenes Logo gewählt, kommt stattdessen ein kleines ZIP mit der YAML und den beiden Logo-Dateien (`camper_logo_home.png`, `camper_logo_small.png`); diese ersetzen die vorhandenen Dateien im ESPHome-Ordner. Für ein späteres Update mit eigenem Logo das Bild erneut auswählen.
 
 **Achtung:** Das ZIP mit deinen echten Schlüsseln ist privat. Nicht in ein öffentliches GitHub-Repository hochladen oder weitergeben.
 

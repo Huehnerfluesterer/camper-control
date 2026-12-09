@@ -1,5 +1,13 @@
 # Camper Control – Änderungen
 
+## Einrichtungsassistent: eigenes Logo (2026-12-09, Firmware unverändert 3.6.10)
+
+- Neuer Abschnitt „Eigenes Logo“: Bilddatei (PNG, JPG, SVG, WebP, max. 10 MB) wählen; der Browser passt sie ohne Verzerrung auf 220 × 52 und 166 × 40 Pixel an und ersetzt damit `camper_logo_home.png` und `camper_logo_small.png` im ZIP. Die YAML bleibt unverändert.
+- Vorschau beider Größen auf Display-Hintergrund; Option „Weißen Hintergrund entfernen“ (Farbe-zu-Transparenz, ohne hellen Saum an Kanten); „Standardlogo verwenden“ setzt zurück.
+- „Nur YAML für Update“ liefert mit eigenem Logo ein kleines ZIP aus YAML und den beiden Logo-Dateien, sonst wie bisher nur die YAML.
+- Das Bild wird ausschließlich lokal im Browser verarbeitet.
+- Versionsangaben im Assistenten vereinheitlicht (überall 3.6.10).
+
 ## 3.6.10 – Warnfarben auf den Unterseiten (2026-12-07)
 
 - Batterieseite: Füllstandsbalken im Batteriesymbol (wie beim Wassertank), grün/gelb/rot nach den Warnschwellen. Dunkle Töne, damit der Blitz lesbar bleibt.
