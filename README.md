@@ -110,7 +110,7 @@ Die Einstellungen führen zu Tankgröße, SuperSense-Diagnose, Victron-Geräten 
 
 ## Installation: in drei Schritten
 
-1. [**Einrichtungsassistent auf GitHub Pages öffnen**](https://huehnerfluesterer.github.io/camper-control/einrichten.html). Vorhandene Geräte auswählen, **Bluetooth-MAC** und bei Victron die **32-stelligen BLE-Schlüssel** eingeben; optional Startkachel-Namen ändern. Der Generator unterstützt 16 Kombinationen aus SuperSense, SmartShunt, SmartSolar und Blue-Smart-Ladegerät, einschließlich der Shelly-/BLE-Basis ohne diese vier Geräte.
+1. [**Einrichtungsassistent auf GitHub Pages öffnen**](https://huehnerfluesterer.github.io/camper-control/einrichten.html). Vorhandene Geräte auswählen, **Bluetooth-MAC** und bei Victron die **32-stelligen BLE-Schlüssel** eingeben; optional Startkachel-Namen ändern und ein **eigenes Logo** hochladen (wird nur im Browser umgerechnet). Der Generator unterstützt 16 Kombinationen aus SuperSense, SmartShunt, SmartSolar und Blue-Smart-Ladegerät, einschließlich der Shelly-/BLE-Basis ohne diese vier Geräte.
 2. ZIP lokal herunterladen, **entpacken** und `camper-control.yaml`, `secrets.yaml` sowie alle PNG-Dateien zusammen in den ESPHome-Konfigurationsordner kopieren. Für die manuelle Einrichtung unter [`firmware/`](firmware/) liegt die unveränderte Vollkonfiguration, und [`secrets.example.yaml`](firmware/secrets.example.yaml) ist **nur ein Beispiel**.
 3. ESPHome-Konfiguration prüfen und die Firmware per **USB** auf das GUITION-4848S040 installieren. Nach dem Start die Bluetooth-Werte, Tankgröße, Kalibrierung und gegebenenfalls Shelly-Zuordnung kontrollieren.
 

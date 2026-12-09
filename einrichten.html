@@ -12,7 +12,7 @@ a{color:#70e8ff}a:hover{text-decoration:none}.nav{display:flex;align-items:cente
 </style></head>
 <body>
 <nav class="nav"><a class="logo" href="index.html">Camper Control</a><a href="index.html">Startseite</a><a href="demo.html">Bilder &amp; Funktionen</a><a href="docs/ANLEITUNG.pdf">Anleitung (PDF)</a></nav>
-<span class="pill" style="margin-top:22px">AKTUELLE VERSION 3.6.9</span>
+<span class="pill" style="margin-top:22px">AKTUELLE VERSION 3.6.10</span>
 <h1>Einrichtungsassistent</h1>
 <p class="muted">Erstelle die passenden ESPHome-Dateien für dein <b>GUITION-4848S040</b> (ESP32-S3, 480 × 480 Pixel). Der Assistent funktioniert direkt im Browser; die hier eingegebenen Zugangsdaten werden nicht an einen Server übertragen.</p>
 <p class="notice"><b>Die Startseite passt sich deiner Auswahl an:</b> Es erscheinen nur Kacheln für ausgewählte Geräte sowie Innen und Außen, entsprechend größer verteilt. Die Shelly-BLU-H&amp;T-Zuordnung erfolgt am Display über <em>Klimasensoren</em> und benötigt keine MAC-Adresse im Generator.</p>
@@ -30,7 +30,20 @@ a{color:#70e8ff}a:hover{text-decoration:none}.nav{display:flex;align-items:cente
 <div class="device" id="box_solar"><h3>☀️ SmartSolar MPPT</h3><div class="two"><div><label class="field" for="solar_mac">Bluetooth-MAC-Adresse</label><input id="solar_mac" type="text" placeholder="AA:BB:CC:DD:EE:FF" autocomplete="off"></div><div><label class="field" for="solar_key">Victron-BLE-Schlüssel (32 HEX-Zeichen)</label><input id="solar_key" type="password" placeholder="32-stelliger Bindkey" autocomplete="off"></div></div><label class="field" for="solar_display">Kachelüberschrift</label><input id="solar_display" type="text" value="SOLAR" maxlength="14"></div>
 <div class="device" id="box_charger"><h3>🔌 Blue Smart Ladegerät</h3><div class="two"><div><label class="field" for="charger_mac">Bluetooth-MAC-Adresse</label><input id="charger_mac" type="text" placeholder="AA:BB:CC:DD:EE:FF" autocomplete="off"></div><div><label class="field" for="charger_key">Victron-BLE-Schlüssel (32 HEX-Zeichen)</label><input id="charger_key" type="password" placeholder="32-stelliger Bindkey" autocomplete="off"></div></div><label class="field" for="charger_display">Kachelüberschrift</label><input id="charger_display" type="text" value="LADEGERÄT" maxlength="14"></div>
 </section>
-<section class="panel"><h2>3. Paket herunterladen</h2>
+<section class="panel"><h2>3. Eigenes Logo (optional)</h2>
+<p class="muted">Statt des Camper-Control-Logos kann oben auf dem Display dein eigenes Logo erscheinen. Das Bild wird nur hier im Browser umgerechnet und nicht hochgeladen.</p>
+<label class="field" for="logo_file">Bilddatei (PNG, JPG, SVG oder WebP, max. 10 MB)</label>
+<input id="logo_file" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp">
+<label class="choice" style="margin-top:10px"><input type="checkbox" id="logo_white"><span><b>Weißen Hintergrund entfernen</b><small>Für Logos auf weißem Grund, z. B. JPG-Dateien</small></span></label>
+<div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px">
+<figure style="margin:0"><canvas id="logo_prev_home" width="220" height="52" style="background:#0B1522;border-radius:8px;padding:10px"></canvas><figcaption class="help">Startseite (220 × 52 Pixel)</figcaption></figure>
+<figure style="margin:0"><canvas id="logo_prev_small" width="166" height="40" style="background:#0B1522;border-radius:8px;padding:10px"></canvas><figcaption class="help">Unterseiten (166 × 40 Pixel)</figcaption></figure>
+</div>
+<p id="logo_status" class="help">Standardlogo aktiv.</p>
+<div class="buttons"><button id="logo_reset" class="btn secondary" type="button" hidden>Standardlogo verwenden</button></div>
+<p class="help">Am besten wirkt ein breites Logo mit transparentem Hintergrund und hellen Farben, denn das Display ist dunkel. Das Bild wird ohne Verzerrung eingepasst; schmale oder hohe Logos werden entsprechend klein.</p>
+</section>
+<section class="panel"><h2>4. Paket herunterladen</h2>
 <div class="gridhelp"><div><strong>1.</strong><p>Geräte auswählen und Daten eintragen</p></div><div><strong>2.</strong><p>ZIP herunterladen und lokal entpacken</p></div><div><strong>3.</strong><p>ESPHome-YAML über USB flashen</p></div></div>
 <p id="error" class="notice error" role="alert" hidden></p><p id="success" class="notice success" role="status" hidden></p>
 <div class="buttons"><button id="generate" class="btn" type="button">Vollständiges ESPHome-ZIP erzeugen</button><button id="update_yaml" class="btn secondary" type="button">Nur YAML für Update</button></div>
@@ -61,10 +74,10 @@ function obtain(onlyYaml=false){
  for(const k of keys)yaml=yaml.replaceAll('__NAME_'+k.toUpperCase()+'__',$('c_'+k).checked?getName(k+'_display'):defaults[k]);
  if(/__(?:ESPHOME_NAME|NAME_[A-Z]+)__/g.test(yaml))throw Error('Die Vorlage enthält noch unersetzte Platzhalter.');
  const secretOrder=['supersense_mac','shunt_mac','shunt_key','solar_mac','solar_key','ip22_mac','ip22_key'];
- let secrets='# Camper Control 3.6.9, vertrauliche Bluetooth-Daten. Niemals auf GitHub veröffentlichen!\n';
+ let secrets='# Camper Control 3.6.10, vertrauliche Bluetooth-Daten. Niemals auf GitHub veröffentlichen!\n';
  for(const name of secretOrder)if(vals[name])secrets+=name+': "'+vals[name]+'"\n';
- const guide='CAMPER CONTROL 3.6.9 – ESPHOME KURZANLEITUNG\n\nVoraussetzung: ESPHome 2026.7.0 oder neuer.\n\n1. ZIP lokal entpacken.\n2. camper-control.yaml, secrets.yaml und alle PNGs in denselben ESPHome-Ordner kopieren.\n3. ESPHome-Konfiguration prüfen und über USB installieren.\n4. Display starten, Bluetooth-Geräte prüfen und SuperSense-Tankgröße einstellen.\n4a. Tank kalibrieren: Einstellungen > SuperSense Diagnose > Tank kalibrieren (Leer- und Vollwert, Taste 2 s halten).\n5. Shelly BLU H&T: Klimasensoren öffnen, Bluetooth-Gerät auswählen und als Innen/Außen zuordnen.\n\nACHTUNG: secrets.yaml enthält vertrauliche Schlüssel und gehört niemals in ein öffentliches GitHub-Repository.\nBei späteren Firmware-Updates deine bestehende secrets.yaml sichern und behalten.\nOhne Daten bleibt der Messwert --; fehlende Geräte sind kein Firmwarefehler.\nBTHome-Sensoren müssen unverschlüsselte BLE-Werbesignale senden.\nDie Wasserstandskalibrierung stammt aus einem Kanister-Test; beim Wohnmobiltank erneut prüfen.\nDie Bezeichnung Version 3.6.10 bedeutet nicht, dass alle Hardwarekombinationen geprüft wurden.\n';
- return {mask,espname,files:[['camper-control.yaml',yaml],['secrets.yaml',secrets],['ANLEITUNG.txt',guide],...Object.entries(assets).map(([name,hex])=>[name,hexToBytes(hex)])]};
+ const guide='CAMPER CONTROL 3.6.10 – ESPHOME KURZANLEITUNG\n\nVoraussetzung: ESPHome 2026.7.0 oder neuer.\n\n1. ZIP lokal entpacken.\n2. camper-control.yaml, secrets.yaml und alle PNGs in denselben ESPHome-Ordner kopieren.\n3. ESPHome-Konfiguration prüfen und über USB installieren.\n4. Display starten, Bluetooth-Geräte prüfen und SuperSense-Tankgröße einstellen.\n4a. Tank kalibrieren: Einstellungen > SuperSense Diagnose > Tank kalibrieren (Leer- und Vollwert, Taste 2 s halten).\n5. Shelly BLU H&T: Klimasensoren öffnen, Bluetooth-Gerät auswählen und als Innen/Außen zuordnen.\n6. Eigenes Logo: camper_logo_home.png und camper_logo_small.png ersetzen das Standardlogo, die YAML bleibt gleich.\n\nACHTUNG: secrets.yaml enthält vertrauliche Schlüssel und gehört niemals in ein öffentliches GitHub-Repository.\nBei späteren Firmware-Updates deine bestehende secrets.yaml sichern und behalten.\nOhne Daten bleibt der Messwert --; fehlende Geräte sind kein Firmwarefehler.\nBTHome-Sensoren müssen unverschlüsselte BLE-Werbesignale senden.\nDie Wasserstandskalibrierung stammt aus einem Kanister-Test; beim Wohnmobiltank erneut prüfen.\nDie Bezeichnung Version 3.6.10 bedeutet nicht, dass alle Hardwarekombinationen geprüft wurden.\n';
+ return {mask,espname,files:[['camper-control.yaml',yaml],['secrets.yaml',secrets],['ANLEITUNG.txt',guide],...Object.entries(assets).map(([name,hex])=>[name,(customLogo&&customLogo[name])||hexToBytes(hex)])]};
 }
 function hexToBytes(s){const o=new Uint8Array(s.length/2);for(let i=0;i<o.length;i++)o[i]=parseInt(s.substr(i*2,2),16);return o;}
 function u16(v){return [v&255,(v>>>8)&255]} function u32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255]}
@@ -83,5 +96,51 @@ function zipFiles(files){let parts=[],central=[],offset=0,count=0;let today=new 
 
 function saveFile(filename,blob){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 $('generate').addEventListener('click',()=>{try{const cfg=obtain();saveFile('Camper_Control_3.6.10_'+cfg.espname+'.zip',zipFiles(cfg.files));$('error').hidden=true;$('success').hidden=false;$('success').textContent='Paket erstellt. Entpacken, secrets.yaml vertraulich behandeln und alle PNG-Dateien gemeinsam mit camper-control.yaml installieren.';}catch(err){$('success').hidden=true;$('error').hidden=false;$('error').textContent=String(err.message||err);}});
-$('update_yaml').addEventListener('click',()=>{try{const cfg=obtain(true);saveFile('camper-control.yaml',new Blob([cfg.files[0][1]],{type:'text/yaml;charset=utf-8'}));$('error').hidden=true;$('success').hidden=false;$('success').textContent='YAML erzeugt. Bestehende secrets.yaml und PNG-Dateien weiterverwenden.';}catch(err){$('success').hidden=true;$('error').hidden=false;$('error').textContent=String(err.message||err);}});
+$('update_yaml').addEventListener('click',()=>{try{const cfg=obtain(true);if(customLogo){saveFile('Camper_Control_Update_'+cfg.espname+'.zip',zipFiles([cfg.files[0],...Object.entries(customLogo)]));$('error').hidden=true;$('success').hidden=false;$('success').textContent='Update-ZIP erzeugt: camper-control.yaml und die beiden Logo-Dateien. In den ESPHome-Ordner kopieren und die vorhandenen Dateien ersetzen; secrets.yaml und übrige PNGs bleiben.';return;}saveFile('camper-control.yaml',new Blob([cfg.files[0][1]],{type:'text/yaml;charset=utf-8'}));$('error').hidden=true;$('success').hidden=false;$('success').textContent='YAML erzeugt. Bestehende secrets.yaml und PNG-Dateien weiterverwenden.';}catch(err){$('success').hidden=true;$('error').hidden=false;$('error').textContent=String(err.message||err);}});
+
+// Eigenes Logo: Umrechnung im Browser auf die festen Display-Groessen, Ersatz der Standard-PNGs im ZIP.
+const LOGO_SIZES={'camper_logo_home.png':[220,52,'logo_prev_home'],'camper_logo_small.png':[166,40,'logo_prev_small']};
+let customLogo=null, logoImg=null;
+function canvasBytes(c){return new Promise((res,rej)=>c.toBlob(b=>b?b.arrayBuffer().then(a=>res(new Uint8Array(a))):rej(Error('PNG konnte nicht erzeugt werden.')),'image/png'));}
+function drawLogo(c,img,w,h,removeWhite){
+ const ctx=c.getContext('2d');ctx.clearRect(0,0,w,h);
+ const iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height;
+ const s=Math.min(w/iw,h/ih), dw=Math.max(1,Math.round(iw*s)), dh=Math.max(1,Math.round(ih*s));
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ ctx.drawImage(img,Math.round((w-dw)/2),Math.round((h-dh)/2),dw,dh);
+ if(removeWhite){const d=ctx.getImageData(0,0,w,h),px=d.data;
+  // "Farbe zu Transparenz" fuer Weiss: Kantenpixel in Logofarbe + Transparenz zerlegen (kein heller Saum).
+  for(let i=0;i<px.length;i+=4){const r=px[i],g=px[i+1],b=px[i+2];
+   const a=Math.max(255-r,255-g,255-b)/255;
+   if(a>=0.75)continue;
+   if(a<=0.02){px[i+3]=0;continue;}
+   px[i]=Math.round(255-(255-r)/a);px[i+1]=Math.round(255-(255-g)/a);px[i+2]=Math.round(255-(255-b)/a);
+   px[i+3]=Math.round(px[i+3]*a);}
+  ctx.putImageData(d,0,0);}
+}
+async function showDefaultLogos(){for(const [name,[w,h,cid]] of Object.entries(LOGO_SIZES)){
+ const url=URL.createObjectURL(new Blob([hexToBytes(assets[name])],{type:'image/png'}));const img=new Image();img.src=url;
+ try{await img.decode();drawLogo($(cid),img,w,h,false);}finally{URL.revokeObjectURL(url);}}}
+async function renderLogo(){
+ if(!logoImg)return;const out={};
+ for(const [name,[w,h,cid]] of Object.entries(LOGO_SIZES)){
+  const c=document.createElement('canvas');c.width=w;c.height=h;drawLogo(c,logoImg,w,h,$('logo_white').checked);
+  out[name]=await canvasBytes(c);drawLogo($(cid),logoImg,w,h,$('logo_white').checked);}
+ customLogo=out;$('logo_reset').hidden=false;
+ $('logo_status').textContent='Eigenes Logo aktiv. Es ersetzt camper_logo_home.png und camper_logo_small.png im Paket.';}
+async function loadLogo(file){
+ if(!file)return;
+ if(!/^image\/(png|jpeg|svg\+xml|webp)$/.test(file.type))throw Error('Bitte eine PNG-, JPG-, SVG- oder WebP-Datei wählen.');
+ if(file.size>10*1024*1024)throw Error('Die Bilddatei ist größer als 10 MB.');
+ const url=URL.createObjectURL(file),img=new Image();img.src=url;
+ try{await img.decode();}catch(e){URL.revokeObjectURL(url);throw Error('Das Bild konnte nicht gelesen werden.');}
+ if(!(img.naturalWidth>0&&img.naturalHeight>0)){img.width=440;img.height=104;}
+ logoImg=img;await renderLogo();}
+function logoError(err){customLogo=null;logoImg=null;$('logo_file').value='';$('logo_reset').hidden=true;
+ $('logo_status').textContent=String(err.message||err)+' Standardlogo aktiv.';showDefaultLogos();}
+$('logo_file').addEventListener('change',e=>{loadLogo(e.target.files[0]).catch(logoError);});
+$('logo_white').addEventListener('change',()=>{renderLogo().catch(logoError);});
+$('logo_reset').addEventListener('click',()=>{customLogo=null;logoImg=null;$('logo_file').value='';$('logo_white').checked=false;
+ $('logo_reset').hidden=true;$('logo_status').textContent='Standardlogo aktiv.';showDefaultLogos();});
+showDefaultLogos();
 </script></body></html>
