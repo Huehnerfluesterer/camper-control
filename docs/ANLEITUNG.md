@@ -1,6 +1,6 @@
-# Camper Control 3.6.10 – Installations- und Bedienungsanleitung
+# Camper Control 3.6.11 – Installations- und Bedienungsanleitung
 
-**Geltungsbereich:** GUITION-4848S040, ESP32-S3, 480 × 480 Pixel. Stand: Version 3.6.10, 7. Dezember 2026. Benötigt **ESPHome 2026.7.0 oder neuer**. Hauptkonfiguration und alle 16 Gerätevarianten werden automatisch über GitHub Actions kompiliert; ein Praxistest aller Gerätekombinationen auf echter Hardware steht noch aus.
+**Geltungsbereich:** GUITION-4848S040, ESP32-S3, 480 × 480 Pixel. Stand: Version 3.6.11, 9. Dezember 2026. Benötigt **ESPHome 2026.7.0 oder neuer**. Hauptkonfiguration und alle 24 Generatorvarianten werden automatisch über GitHub Actions kompiliert; ein Praxistest aller Gerätekombinationen auf echter Hardware steht noch aus.
 
 ![Camper Control – aktuelles Logo](../assets/branding/camper-control-logo-pdf.jpg){ width=94% }
 
@@ -10,14 +10,15 @@
 
 - GUITION-4848S040 mit ESP32-S3, USB-Datenkabel und ein Computer mit **ESPHome 2026.7.0 oder neuer**.
 - Für Wasser: SuperSense SSBT (Bluetooth-MAC-Adresse).
-- Für Batterie: Victron SmartShunt (Bluetooth-MAC und 32-stelliger BLE-Schlüssel).
+- Für Batterie: Victron SmartShunt (Bluetooth-MAC und 32-stelliger BLE-Schlüssel) **oder** eine Batterie mit JBD-BMS (Xiaoxiang-App, z. B. Basen Green, Redodo; nur Bluetooth-MAC).
 - Für Solar: Victron SmartSolar MPPT (Bluetooth-MAC und 32-stelliger BLE-Schlüssel).
 - Für Ladegerät: Victron Blue Smart Ladegerät mit Bluetooth (Bluetooth-MAC und 32-stelliger BLE-Schlüssel). Entwickelt für IP22; IP65/IP67 voraussichtlich kompatibel, aber nicht getestet. Ladebooster (Orion) werden nicht unterstützt.
 - Optional: ein oder zwei Shelly BLU H&T für Innen- und Außentemperatur und Innenluftfeuchtigkeit; unverschlüsselte BTHome-v2-Werbesignale sind erforderlich.
 - Internetzugang auf dem Build-Computer beim ersten Kompilieren (Victron-Komponente aus diesem Repository und Schriftarten).
 
-## Neu in den Versionen 3.6.5 bis 3.6.10
+## Neu in den Versionen 3.6.5 bis 3.6.11
 
+- **3.6.11:** Batterie wahlweise über ein JBD-BMS (Xiaoxiang) statt SmartShunt; eigenes Logo im Einrichtungsassistenten.
 - **3.6.10:** Batterieseite mit Füllstandsgrafik im Batteriesymbol; Batterie- und Wasserseite färben Füllung und Prozentwert gelb/rot nach den Warnschwellen, die Batterieseite zeigt zusätzlich eine Warnbox.
 - **3.6.9:** Die Startseite zeigt nur Kacheln für ausgewählte Geräte (plus Innen und Außen) und verteilt sie größer.
 - **3.6.8:** Stromsparen: Dimmen nach 15 s, Beleuchtung aus nach 45 s ohne Berührung.
@@ -82,7 +83,7 @@ Die Einstellungsseite enthält **System · Version** (öffnet die Systemdiagnose
 ## 3. Generator verwenden
 
 1. `einrichten.html` auf der GitHub-Pages-Seite öffnen. Du kannst die HTML-Datei auch lokal im Browser öffnen.
-2. SuperSense, SmartShunt, SmartSolar MPPT und/oder Blue-Smart-Ladegerät auswählen. Ohne diese Geräte erhältst du die BLE-/Shelly-Basis. Die Startseite zeigt nur die ausgewählten Geräte sowie Innen und Außen.
+2. SuperSense, Batterie, SmartSolar MPPT und/oder Blue-Smart-Ladegerät auswählen. Bei **Batterie** die Quelle wählen: **Victron SmartShunt** (MAC und BLE-Schlüssel) oder **JBD-BMS (Xiaoxiang)** (nur MAC). Ohne diese Geräte erhältst du die BLE-/Shelly-Basis. Die Startseite zeigt nur die ausgewählten Geräte sowie Innen und Außen.
 3. Den Namen des ESPHome-Geräts eintragen, beispielsweise `camper-control`.
 4. Für ausgewählte Geräte die **Bluetooth-MAC** eintragen. Victron benötigt außerdem den korrekten **32-stelligen BLE-Bindkey** aus der Victron-App, nicht den WLAN-Schlüssel.
 5. Falls gewünscht, kurze Überschriften der vier Hauptkacheln vergeben. Diese ändern den Titel auf der Startseite, nicht die Protokoll-Unterstützung.
@@ -129,13 +130,22 @@ Die Werkswerte (Leer 0, Voll 2500) stammen aus einem Kanister-Test und passen se
 
 Die Bluetooth-Liste arbeitet ausschließlich mit **passivem** Scan. Geräte, die ihren Namen nur auf aktive Anfrage senden, erscheinen als „Ohne Namen“; die Zuordnung funktioniert trotzdem über die MAC-Adresse.
 
+### JBD-BMS (Xiaoxiang) statt SmartShunt
+
+Batterien mit eingebautem JBD-BMS lassen sich direkt auslesen. Im Einrichtungsassistenten bei *Batterie* **JBD-BMS (Xiaoxiang)** wählen und die Bluetooth-MAC des BMS eintragen. Die MAC steht in der Xiaoxiang-App in den Geräteinformationen oder in der Bluetooth-Liste am Display (Name meist „xiaoxiang“ oder „SP…“).
+
+- Das Display baut eine dauerhafte Bluetooth-Verbindung zum BMS auf und fragt es alle 5 Sekunden ab (Komponente `syssi/esphome-jbd-bms`, Version 2.6.0).
+- Ladezustand, Spannung und Strom kommen direkt vom BMS; „verbrauchte Ah“ ist Restkapazität minus Nennkapazität.
+- Das BMS erlaubt meist nur eine Bluetooth-Verbindung: Solange das Display verbunden ist, kann die Xiaoxiang-App am Handy nicht gleichzeitig verbinden.
+- Fehlen Daten länger als 40 Sekunden, zeigt die Kachel `--` und die Meldungszentrale „Batterie-BMS ohne Daten“.
+
 ## 7. Anzeigen verstehen
 
 | Seite | Messwerte / Funktion | Besonderheit |
 |---|---|---|
 | Startseite | Ausgewählte Geräte sowie Innen und Außen | Kachelgröße passt sich der Anzahl an |
 | Frischwasser | Prozent, Liter, Tankgrafik, Tankgröße, Verbrauch, Restreichweite | Zwei-Punkt-Kalibrierung |
-| Batterie | SOC %, Spannung V, Strom A, verbrauchte Ah | Ah-Zähler des SmartShunt, nicht 24-h-Verbrauch |
+| Batterie | SOC %, Spannung V, Strom A, verbrauchte Ah | SmartShunt: Ah-Zähler; JBD-BMS: Rest- minus Nennkapazität; jeweils nicht 24-h-Verbrauch |
 | Solar | PV-Leistung W, Ladestrom A, Batteriespannung V, Tagesertrag kWh, Status | Tagesertrag direkt aus SmartSolar |
 | Ladegerät | DC-Leistung W, Spannung V, Strom A, Ladestatus | Victron-BLE-Daten erforderlich |
 | Verbrauch | Batteriefluss W, Wasserverbrauch L, Solarertrag kWh, Ah, Reichweite | Batteriefluss ist Netto-Batterieleistung |
@@ -165,7 +175,7 @@ Die Wassertemperatur wird vom derzeitigen Sensor-Setup nicht geliefert; darum st
 | Batterie | ab Gelb-Schwelle | ab Rot-Schwelle | über der Schwelle |
 | Frost (Außensensor) | ≤ 3 °C | ≤ 0 °C | 1 °C über der Schwelle |
 | Shelly-Batterie innen/außen | ≤ 15 % | ≤ 5 % | ab 25 % |
-| SuperSense / SmartShunt ohne Daten | nach Datenausfall | – | sobald wieder Daten kommen |
+| SuperSense / SmartShunt bzw. Batterie-BMS ohne Daten | nach Datenausfall | – | sobald wieder Daten kommen |
 
 Datenausfälle werden erst gemeldet, wenn vorher überhaupt Messwerte verfügbar waren. Wird ein Shelly gelöst, verschwinden seine Warnungen ohne Meldung. Der Ereignisverlauf umfasst maximal 20 Zustandsänderungen, liegt im RAM und ist nach einem Neustart leer.
 

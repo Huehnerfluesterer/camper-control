@@ -1,4 +1,4 @@
-# Camper Control 3.6.10 auf GitHub veröffentlichen
+# Camper Control 3.6.11 auf GitHub veröffentlichen
 
 Die Dateien dieses ZIP sind bereits so organisiert, dass GitHub Pages sie direkt bereitstellen kann.
 
@@ -24,7 +24,7 @@ Die Dateien dieses ZIP sind bereits so organisiert, dass GitHub Pages sie direkt
 
 ## Status der aktuellen Version
 
-Version **3.6.10**. Alle 17 Konfigurationen bestehen `esphome config`; ob sie vollständig kompilieren, zeigt der GitHub-Workflow „Firmware-Build“. Ein umfassender Test aller Geräteauswahlen auf Hardware steht noch aus. Bitte die Betriebsfähigkeit nicht ohne eigenen Test als bestätigt darstellen.
+Version **3.6.11**. Alle 17 Konfigurationen bestehen `esphome config`; ob sie vollständig kompilieren, zeigt der GitHub-Workflow „Firmware-Build“. Ein umfassender Test aller Geräteauswahlen auf Hardware steht noch aus. Bitte die Betriebsfähigkeit nicht ohne eigenen Test als bestätigt darstellen.
 
 
 ## Nach dem Hochladen die aktuellen Bilder kontrollieren

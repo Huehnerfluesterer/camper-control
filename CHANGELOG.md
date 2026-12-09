@@ -1,5 +1,15 @@
 # Camper Control – Änderungen
 
+## 3.6.11 – Batterie wahlweise über JBD-BMS (2026-12-09)
+
+- Einrichtungsassistent: Bei „Batterie“ ist die Quelle wählbar, **Victron SmartShunt** oder **JBD-BMS (Xiaoxiang)**, z. B. Basen Green oder Redodo. Beim BMS genügt die Bluetooth-MAC (`bms_mac` in `secrets.yaml`), das Schlüsselfeld entfällt.
+- Acht neue Generatorvorlagen (`1b` … `15b`) für alle Kombinationen mit Batterie: SmartShunt-Eintrag entfernt, stattdessen `ble_client` + `jbd_bms_ble` (externe Komponente `syssi/esphome-jbd-bms`, fest auf 2.6.0). Dieselben Sensor-IDs (`battery_soc`, `battery_voltage`, `battery_current`, `battery_consumed`), daher funktionieren Kachel, Batterieseite, Warnfarben, Warnungen und Verbrauch unverändert. „Verbraucht“ = Restkapazität − Nennkapazität (negativ wie beim SmartShunt). Abfrage alle 5 s, Timeout 40 s.
+- Ohne weitere Victron-Geräte wird die Victron-Komponente in BMS-Varianten nicht mehr eingebunden.
+- Meldung „Batterie-BMS ohne Daten“ statt „SmartShunt ohne Daten“ in BMS-Varianten.
+- Werkzeuge: `tools/make_bms_variants.py` erzeugt die BMS-Vorlagen aus den SmartShunt-Vorlagen; `build_variants.py` und der Firmware-Build kennen die neuen Varianten (25 Build-Jobs); `bms_mac` in `secrets.example.yaml`.
+- Firmware-Version 3.6.11 in allen Varianten; SmartShunt-Varianten sonst unverändert.
+- Ohne Hardwaretest mit einem echten JBD-BMS; geprüft mit `esphome config`, Code-Erzeugung und Browser-Test des Assistenten.
+
 ## Einrichtungsassistent: eigenes Logo (2026-12-09, Firmware unverändert 3.6.10)
 
 - Neuer Abschnitt „Eigenes Logo“: Bilddatei (PNG, JPG, SVG, WebP, max. 10 MB) wählen; der Browser passt sie ohne Verzerrung auf 220 × 52 und 166 × 40 Pixel an und ersetzt damit `camper_logo_home.png` und `camper_logo_small.png` im ZIP. Die YAML bleibt unverändert.

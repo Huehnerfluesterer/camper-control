@@ -1,4 +1,4 @@
-# Prüfumfang 3.6.10
+# Prüfumfang 3.6.11
 
 - Hauptkonfiguration `firmware/camper-control.yaml` und alle 16 im Einrichtungsassistenten eingebetteten Varianten mit `esphome config` (ESPHome 2026.11.2) geprüft: keine Fehler. Schriftarten wurden dabei lokal ersetzt, da der Prüfrechner Google Fonts nicht erreichte.
 - Kachelüberschriften wie „On“, „12“ und „- Akku“ wurden in den Varianten getestet und korrekt als Text übernommen.
