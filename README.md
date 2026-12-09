@@ -1,4 +1,4 @@
-# Camper Control 3.6.10
+# Camper Control 3.6.11
 
 [![Firmware-Build](https://github.com/huehnerfluesterer/camper-control/actions/workflows/firmware-build.yml/badge.svg)](https://github.com/huehnerfluesterer/camper-control/actions/workflows/firmware-build.yml)
 
@@ -6,13 +6,13 @@
 
 [**Einrichtungsassistent**](https://huehnerfluesterer.github.io/camper-control/einrichten.html) · [**Interaktive Display-Demo**](https://huehnerfluesterer.github.io/camper-control/demo.html) · [**Kurzanleitung (1 Seite)**](docs/KURZANLEITUNG.pdf) · [**Installationsanleitung (PDF)**](docs/ANLEITUNG.pdf) · [**Anleitung als Markdown**](docs/ANLEITUNG.md)
 
-> **Status:** Version **3.6.10**. Hauptkonfiguration und alle 16 Generatorvarianten bestehen `esphome config` (ESPHome 2026.11.2); der vollständige Build läuft ab jetzt automatisch über GitHub Actions (Abzeichen oben). **Benötigt ESPHome 2026.7.0 oder neuer.** Eine vollständige ESPHome-Kompilierung und ein systematischer Praxistest aller 16 Gerätevarianten sind noch **nicht** nachgewiesen. Die Versionsbezeichnung ist keine Zertifizierung der Hardwarekompatibilität.
+> **Status:** Version **3.6.11**. Hauptkonfiguration und alle 24 Generatorvarianten (16 Gerätekombinationen, Batterie wahlweise SmartShunt oder JBD-BMS) bestehen `esphome config` (ESPHome 2026.11.2); der vollständige Build läuft ab jetzt automatisch über GitHub Actions (Abzeichen oben). **Benötigt ESPHome 2026.7.0 oder neuer.** Eine vollständige ESPHome-Kompilierung und ein systematischer Praxistest aller 16 Gerätevarianten sind noch **nicht** nachgewiesen. Die Versionsbezeichnung ist keine Zertifizierung der Hardwarekompatibilität.
 
 ## Interaktive Browser-Demo ausprobieren
 
 ![Interaktive Browser-Demo mit verstellbaren Messwerten](assets/vorschau_jpg/camper-control-3.6.2-live-demo-browser.jpg)
 
-[**Camper Control 3.6.10 direkt im Browser testen**](https://huehnerfluesterer.github.io/camper-control/demo.html)
+[**Camper Control 3.6.11 direkt im Browser testen**](https://huehnerfluesterer.github.io/camper-control/demo.html)
 
 Die neue `demo.html` simuliert das 480 × 480-Display mit **anklickbaren Kacheln**, Hamburger-Menü, Zurück-Pfeilen und allen 16 Seiten. Rechts kannst du Wasserstand, Batterieladung, Solar-/Ladeleistung, Temperaturen, Luftfeuchtigkeit und Wasserverbrauch ändern. Die Testszenarien **Normal**, **Wasser kritisch**, **Batterie niedrig**, **Sensoren fehlen** und **Alles voll** zeigen Warnungen und Werte in Echtzeit. Auch die Bluetooth-Umgebungsliste, die Shelly-Zuordnung und Warnschwellen sind als Simulation bedienbar.
 
@@ -45,13 +45,15 @@ Der SuperSense liefert Wasserstand und einen aus der eingestellten Tankgröße a
 
 Der Wasserverbrauch wird aus der Füllstandsentnahme über 15-Minuten-Zeitfenster geschätzt. Erst nach ausreichender Historie ist eine 24-Stunden-Aussage sinnvoll. Nach Neustarts oder längeren Messausfällen beginnt die Historie neu.
 
-### 🔋 Batterie – Victron SmartShunt
+### 🔋 Batterie – Victron SmartShunt oder JBD-BMS
 
 ![Batterie – Softwarevorschau](assets/vorschau_jpg/camper-control-3.6.2-batterie.jpg)
 
 *Aktuelle Softwarevorschau.*
 
-Anzeige von Ladezustand (%) mit Füllstandsgrafik im Batteriesymbol sowie Spannung (V), Strom (A) und verbrauchter Kapazität (Ah). Grafik und Prozentwert färben sich gelb bzw. rot, sobald die Warnschwellen erreicht sind. Die Ah-Angabe stammt vom **SmartShunt-Zähler seit dessen Synchronisation/Vollladung**, nicht automatisch aus den letzten 24 Stunden. Der Batteriefluss in der Verbrauchsübersicht wird aus Batteriespannung × Strom berechnet und zeigt die **Nettoleistung an der Batterie**, nicht den gesamten Verbrauch aller 12-V-Geräte.
+Anzeige von Ladezustand (%) mit Füllstandsgrafik im Batteriesymbol sowie Spannung (V), Strom (A) und verbrauchter Kapazität (Ah). Grafik und Prozentwert färben sich gelb bzw. rot, sobald die Warnschwellen erreicht sind. Die Ah-Angabe stammt vom **SmartShunt-Zähler seit dessen Synchronisation/Vollladung**, nicht automatisch aus den letzten 24 Stunden.
+
+**Alternativ JBD-BMS (Xiaoxiang):** Batterien mit eingebautem JBD-BMS, z. B. Basen Green oder Redodo, können statt eines SmartShunts die Batteriekachel speisen. Im Einrichtungsassistenten bei *Batterie* „JBD-BMS (Xiaoxiang)“ wählen und nur die Bluetooth-MAC des BMS eintragen. Das Display verbindet sich aktiv mit dem BMS (Komponente [`syssi/esphome-jbd-bms`](https://github.com/syssi/esphome-jbd-bms), fest Version 2.6.0) und fragt es alle 5 Sekunden ab. „Verbraucht“ wird aus Rest- minus Nennkapazität berechnet. Solange das Display verbunden ist, kann die Xiaoxiang-App meist nicht gleichzeitig verbinden. Der Batteriefluss in der Verbrauchsübersicht wird aus Batteriespannung × Strom berechnet und zeigt die **Nettoleistung an der Batterie**, nicht den gesamten Verbrauch aller 12-V-Geräte.
 
 ### ☀️ Solar – Victron SmartSolar MPPT
 
@@ -110,7 +112,7 @@ Die Einstellungen führen zu Tankgröße, SuperSense-Diagnose, Victron-Geräten 
 
 ## Installation: in drei Schritten
 
-1. [**Einrichtungsassistent auf GitHub Pages öffnen**](https://huehnerfluesterer.github.io/camper-control/einrichten.html). Vorhandene Geräte auswählen, **Bluetooth-MAC** und bei Victron die **32-stelligen BLE-Schlüssel** eingeben; optional Startkachel-Namen ändern und ein **eigenes Logo** hochladen (wird nur im Browser umgerechnet). Der Generator unterstützt 16 Kombinationen aus SuperSense, SmartShunt, SmartSolar und Blue-Smart-Ladegerät, einschließlich der Shelly-/BLE-Basis ohne diese vier Geräte.
+1. [**Einrichtungsassistent auf GitHub Pages öffnen**](https://huehnerfluesterer.github.io/camper-control/einrichten.html). Vorhandene Geräte auswählen, **Bluetooth-MAC** und bei Victron die **32-stelligen BLE-Schlüssel** eingeben; optional Startkachel-Namen ändern und ein **eigenes Logo** hochladen (wird nur im Browser umgerechnet). Der Generator unterstützt 16 Kombinationen aus SuperSense, Batterie (SmartShunt oder JBD-BMS), SmartSolar und Blue-Smart-Ladegerät, einschließlich der Shelly-/BLE-Basis ohne diese vier Geräte.
 2. ZIP lokal herunterladen, **entpacken** und `camper-control.yaml`, `secrets.yaml` sowie alle PNG-Dateien zusammen in den ESPHome-Konfigurationsordner kopieren. Für die manuelle Einrichtung unter [`firmware/`](firmware/) liegt die unveränderte Vollkonfiguration, und [`secrets.example.yaml`](firmware/secrets.example.yaml) ist **nur ein Beispiel**.
 3. ESPHome-Konfiguration prüfen und die Firmware per **USB** auf das GUITION-4848S040 installieren. Nach dem Start die Bluetooth-Werte, Tankgröße, Kalibrierung und gegebenenfalls Shelly-Zuordnung kontrollieren.
 
@@ -127,7 +129,7 @@ Details mit Fehlersuche: [**Installationsanleitung**](docs/ANLEITUNG.md) oder [*
 ├── index.html               # GitHub-Pages-Startseite
 ├── demo.html                # Bebilderte Funktionsübersicht
 ├── firmware/
-│   ├── camper-control.yaml  # Vollausstattung, aktuelle Version 3.6.10
+│   ├── camper-control.yaml  # Vollausstattung, aktuelle Version 3.6.11
 │   ├── secrets.example.yaml # Platzhalter, niemals echte Schlüssel hochladen
 │   └── *.png                # PNGs, direkt neben der YAML erforderlich
 ├── assets/
@@ -150,9 +152,14 @@ Details mit Fehlersuche: [**Installationsanleitung**](docs/ANLEITUNG.md) oder [*
 
 ## Version
 
-**Camper Control 3.6.10** · 7. Dezember 2026 · [Änderungsübersicht](CHANGELOG.md)
+**Camper Control 3.6.11** · 9. Dezember 2026 · [Änderungsübersicht](CHANGELOG.md)
 
 
+
+## Neu in Version 3.6.11
+
+- **Batterie wahlweise über JBD-BMS (Xiaoxiang):** Im Einrichtungsassistenten lässt sich die Batteriequelle wählen. Mit JBD-BMS (z. B. Basen Green) genügt die Bluetooth-MAC; Kachel, Batterieseite, Warnungen und Verbrauch funktionieren wie mit dem SmartShunt.
+- **Eigenes Logo** im Einrichtungsassistenten (seit 9. Dezember).
 
 ## Neu in Version 3.6.10
 

@@ -49,12 +49,12 @@ def write_variant(name: str, yaml: str, out: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--variant", required=True, help="main, 0-15 oder all")
+    parser.add_argument("--variant", required=True, help="main, 0-15, 1b-15b (JBD-BMS) oder all")
     parser.add_argument("--out", default="build")
     args = parser.parse_args()
     out = Path(args.out)
     templates = json.loads(TEMPLATES.read_text(encoding="utf-8"))
-    names = ["main"] + [str(i) for i in range(16)] if args.variant == "all" else [args.variant]
+    names = ["main"] + sorted(templates, key=lambda k: (int(k.rstrip("b")), k)) if args.variant == "all" else [args.variant]
     for name in names:
         if name == "main":
             yaml = (FIRMWARE / "camper-control.yaml").read_text(encoding="utf-8")
