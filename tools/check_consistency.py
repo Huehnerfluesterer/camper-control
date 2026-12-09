@@ -5,6 +5,7 @@
 2. Variante 15 (alle Geraete) entspricht firmware/camper-control.yaml
    (Kommentarzeilen und Kachel-Platzhalter ausgenommen).
 3. Alle PNG-Dateien, die eine Vorlage braucht, liegen in firmware/ und im Assistenten.
+4. Projektseite, Assistent und Demo nennen dieselbe Version wie die Firmware.
 """
 import json
 import re
@@ -42,6 +43,17 @@ for key, yaml in templates.items():
             errors.append(f"Variante {key}: {png} fehlt in firmware/")
         if png not in assets:
             errors.append(f"Variante {key}: {png} fehlt im Einrichtungsassistenten")
+
+# 4. Versionsangaben auf den Webseiten entsprechen der Firmware-Version
+fw_version = re.search(r"System · Version (\d+\.\d+\.\d+)", main).group(1)
+pages = {"einrichten.html": html[:html.index('id="templates"')] + html[html.index("</script>", html.index('id="templates"')):],
+         "index.html": (ROOT / "index.html").read_text(encoding="utf-8"),
+         "demo.html": (ROOT / "demo.html").read_text(encoding="utf-8")}
+for page, text in pages.items():
+    text = re.sub(r"camper-control-\d+\.\d+\.\d+-[\w-]+\.(?:jpg|png)", "", text)  # Bilddateinamen ausnehmen
+    for v in sorted(set(re.findall(r"(?<![\d.])3\.\d+\.\d+(?![\d.])", text))):
+        if v != fw_version:
+            errors.append(f"{page}: Versionsangabe {v} statt {fw_version}")
 
 if errors:
     print("\n".join(errors))
